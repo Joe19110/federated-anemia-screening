@@ -1,0 +1,13 @@
+client,n,fedavg,local,gain
+IFLS3 Kalimantan-Sulawesi-East,49,0.7451,0.4958,0.2493
+IFLS4 Bali-NusaTenggara,54,0.82,0.7966,0.0234
+IFLS5 Kalimantan-Sulawesi-East,54,0.7849,0.5543,0.2306
+IFLS4 Kalimantan-Sulawesi-East,57,0.5175,0.487,0.0305
+IFLS3 Bali-NusaTenggara,65,0.6177,0.5805,0.0372
+IFLS5 Bali-NusaTenggara,93,0.7057,0.6263,0.0794
+IFLS3 Sumatra,105,0.7029,0.5332,0.1697
+IFLS4 Sumatra,160,0.7532,0.6519,0.1013
+IFLS5 Sumatra,166,0.7057,0.594,0.1117
+IFLS3 Java,262,0.6837,0.6557,0.028
+IFLS5 Java,284,0.7138,0.6806,0.0332
+IFLS4 Java,289,0.725,0.621,0.104

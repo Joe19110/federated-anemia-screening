@@ -1,0 +1,6 @@
+set,method,mean,sd,lo,hi
+A. base (5 predictors),Centralized LR,0.559,0.042,0.486,0.636
+B. + prior-wave Hb,Centralized LR,0.591,0.042,0.519,0.668
+"C. + birth spacing, losses, education, region",Centralized LR,0.587,0.049,0.511,0.693
+"C. + birth spacing, losses, education, region",FedAvg LR,0.588,0.049,0.512,0.697
+"C. + birth spacing, losses, education, region",Gradient boosting,0.572,0.049,0.467,0.653

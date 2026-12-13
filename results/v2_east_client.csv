@@ -1,0 +1,7 @@
+model,auroc,auroc_min,auroc_max,diff_vs_ifls_only,calib,rmse,sens_at_ifls80,spec_at_ifls80,flagged_pct
+IFLS only,0.6188,0.6188,0.6188,0.0,0.3904,1.6818,0.7424,0.3175,71.3178
+FedAvg + east client,0.6199,0.6171,0.6248,0.0011,0.3853,1.676,0.75,0.3206,71.5504
+East local-only,0.5707,0.5277,0.6005,-0.0481,-0.005,1.7346,0.8106,0.1921,80.9302
+Centralized IFLS + east,0.618,0.6152,0.6215,-0.0008,0.3241,1.6668,0.7879,0.2762,75.6589
+IFLS only + local intercept,0.6209,0.6174,0.6248,0.0021,-0.0,1.6426,0.9545,0.1603,89.845
+FedAvg + east client + local intercept,0.6207,0.6157,0.6267,0.0019,0.0017,1.637,0.9515,0.1587,89.7674
