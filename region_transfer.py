@@ -9,9 +9,12 @@ Usage: python region_transfer.py <out dir> <lib dir>
 Needs out/screening_cohort_plus.csv. Writes out/v2_region_transfer.csv
 """
 import sys
+<<<<<<< HEAD
 import os
 QUICK = os.environ.get("FL_QUICK") == "1"   # run_all.py --quick: 1 repeat of 5 folds instead of 10
 REPS = 1 if QUICK else 10
+=======
+>>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
 
 import numpy as np
 import pandas as pd
@@ -45,7 +48,11 @@ def auc(idx, p):
 
 # reference: grouped 5x10 CV on all regions (same features), out-of-fold predicted Hb per repeat
 oof = np.zeros((10, len(d)))
+<<<<<<< HEAD
 for rep in range(REPS):
+=======
+for rep in range(10):
+>>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
     for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=42 + rep).split(d, y, d.pid):
         a, b = prep(X[tr], X[te])
         oof[rep, te] = Ridge(alpha=ALPHA).fit(a, hb[tr]).predict(b)

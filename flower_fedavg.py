@@ -125,12 +125,17 @@ def harness(out, lib, n_rep):
     me = os.path.abspath(__file__)
     rows = []
     fold = 0
+<<<<<<< HEAD
     splits = [sp for rep in range(n_rep)
               for sp in StratifiedGroupKFold(5, shuffle=True, random_state=42 + rep).split(d, y, d.pid)]
     if os.environ.get("FL_QUICK") == "1":   # run_all.py --quick: two folds are enough to show it works
         splits = splits[:2]
     for _ in [0]:
         for tr, te in splits:
+=======
+    for rep in range(n_rep):
+        for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=42 + rep).split(d, y, d.pid):
+>>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
             tmp = tempfile.mkdtemp()
             files = []
             for c in CL:
