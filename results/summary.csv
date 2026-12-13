@@ -1,0 +1,5 @@
+method,auroc_mean,auroc_sd,auroc_lo,auroc_hi,brier
+Centralized,0.511,0.064,0.403,0.64,0.253
+FedAvg,0.512,0.064,0.406,0.647,0.253
+FedProx,0.512,0.064,0.406,0.647,0.253
+Local-only,0.492,0.079,0.307,0.634,0.275

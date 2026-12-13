@@ -1,0 +1,701 @@
+fold,set,method,auroc,rmse
+0,1 gestational age,Centralized,0.6929409343486314,1.2694974253123983
+0,"2 + age, gravida, height, urban",Centralized,0.69763325787199,1.2667580416787714
+0,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7488372093023256,1.2131587894633913
+0,"4 + care history, symptoms, education, region",Centralized,0.7532414076970569,1.2300974033479708
+0,5 + earlier Hb on record (main model),Centralized,0.7615970364272484,1.206950636006229
+0,5 + earlier Hb on record (main model),FedAvg,0.7642724840502162,1.2010400095963505
+0,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5845647252521095,2.537819369317504
+0,5 + earlier Hb on record (main model),FedProx,0.7642724840502162,1.2010979374925341
+0,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7694175756328463,1.2067261632152348
+0,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6903478081909857,1.2680323062872332
+0,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.659847705289154,1.5263114630331378
+0,5 + earlier Hb on record (main model),Local-only,0.7394114015229472,1.264351625974354
+0,5 + earlier Hb on record (main model),Gradient boosting,0.7543939082115662,1.2175478490223217
+0,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7713521300679151,
+1,1 gestational age,Centralized,0.5876517802016877,1.4153266041713346
+1,"2 + age, gravida, height, urban",Centralized,0.5914385676065034,1.4207576924691372
+1,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6579131508540852,1.4084104007873302
+1,"4 + care history, symptoms, education, region",Centralized,0.6557727927557111,1.4008461292162075
+1,5 + earlier Hb on record (main model),Centralized,0.6912121835768676,1.379802839838366
+1,5 + earlier Hb on record (main model),FedAvg,0.6887013788845441,1.3814944973978072
+1,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5669479316731838,2.3028065362622474
+1,5 + earlier Hb on record (main model),FedProx,0.6886190574192221,1.3814921525423354
+1,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6954517390409549,1.3628210685604278
+1,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7011319201481787,1.3976876265437055
+1,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6271249228236262,1.6407712242228645
+1,5 + earlier Hb on record (main model),Local-only,0.6215682239143856,1.4676443415759068
+1,5 + earlier Hb on record (main model),Gradient boosting,0.6882074500926116,1.3851257850284728
+1,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6750771763737394,
+2,1 gestational age,Centralized,0.6330741874121247,1.316636612959759
+2,"2 + age, gravida, height, urban",Centralized,0.6279464064179968,1.3212890813565836
+2,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6516417169795716,1.283373739297608
+2,"4 + care history, symptoms, education, region",Centralized,0.6487883549747747,1.2898170972142315
+2,5 + earlier Hb on record (main model),Centralized,0.6975022744189894,1.2456626840610314
+2,5 + earlier Hb on record (main model),FedAvg,0.6957240923000578,1.2463210401009939
+2,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6340666611529236,1.8598838410207574
+2,5 + earlier Hb on record (main model),FedProx,0.6957240923000578,1.2463060952735188
+2,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6852617649491357,1.2559740208374972
+2,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6554875527251675,1.2894272725042961
+2,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6051195103796213,1.4552708249084805
+2,5 + earlier Hb on record (main model),Local-only,0.6806302208254075,1.2913919936050042
+2,5 + earlier Hb on record (main model),Gradient boosting,0.7030022330659167,1.2395528046460353
+2,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6866677694152676,
+3,1 gestational age,Centralized,0.7035169699950811,1.2571267318367652
+3,"2 + age, gravida, height, urban",Centralized,0.7157320872274143,1.2508760625198505
+3,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7469257255287752,1.1991784395817304
+3,"4 + care history, symptoms, education, region",Centralized,0.7496310870634529,1.189016525324955
+3,5 + earlier Hb on record (main model),Centralized,0.7377848827676668,1.1912505532010835
+3,5 + earlier Hb on record (main model),FedAvg,0.7404082636497786,1.1896465985799325
+3,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6744548286604362,2.05573497018738
+3,5 + earlier Hb on record (main model),FedProx,0.7405312346286276,1.1896391925163132
+3,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.706837186424004,1.2287327581750611
+3,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6945810788653878,1.2460442854803382
+3,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6281767502869323,1.3914451572773012
+3,5 + earlier Hb on record (main model),Local-only,0.6765863256271519,1.30673685100048
+3,5 + earlier Hb on record (main model),Gradient boosting,0.6862600426299392,1.2429588629450383
+3,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7302426627315953,
+4,1 gestational age,Centralized,0.6517450996609047,1.3097301609562966
+4,"2 + age, gravida, height, urban",Centralized,0.6590439169630303,1.3101756828620625
+4,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6544537259118353,1.3088166003954311
+4,"4 + care history, symptoms, education, region",Centralized,0.6819535191464726,1.2911627386971047
+4,5 + earlier Hb on record (main model),Centralized,0.7002729302787196,1.2688225320291608
+4,5 + earlier Hb on record (main model),FedAvg,0.696592506823257,1.2733502205560414
+4,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6187246712430734,2.1944371409603822
+4,5 + earlier Hb on record (main model),FedProx,0.6965511537507236,1.2733158712611574
+4,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7003556364237862,1.269663409572959
+4,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6698784219667521,1.3063062854653518
+4,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6217020924654703,1.4853272825487758
+4,5 + earlier Hb on record (main model),Local-only,0.6714498387230172,1.3384432957438541
+4,5 + earlier Hb on record (main model),Gradient boosting,0.6874121247208668,1.269196291092823
+4,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7046977090397816,
+5,1 gestational age,Centralized,0.631385058654044,1.3388292681163045
+5,"2 + age, gravida, height, urban",Centralized,0.6323934966042395,1.3358184098124086
+5,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6574192220621526,1.3170034557950714
+5,"4 + care history, symptoms, education, region",Centralized,0.6609590450710023,1.307484316963974
+5,5 + earlier Hb on record (main model),Centralized,0.6998147767030253,1.2716200508424842
+5,5 + earlier Hb on record (main model),FedAvg,0.6973451327433628,1.2731876394805604
+5,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6190985799547232,2.2411624601864193
+5,5 + earlier Hb on record (main model),FedProx,0.6973451327433628,1.2731759182674274
+5,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6777526239967071,1.293947119394111
+5,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6621527063181725,1.298125017043274
+5,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5918501749331138,1.5074171384647668
+5,5 + earlier Hb on record (main model),Local-only,0.6705083350483638,1.347592591268702
+5,5 + earlier Hb on record (main model),Gradient boosting,0.6604651162790698,1.3145432942818998
+5,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6872195925087465,
+6,1 gestational age,Centralized,0.7099934415477946,1.364962448810736
+6,"2 + age, gravida, height, urban",Centralized,0.7104853254631907,1.3756236670910043
+6,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7329480242662731,1.3256429944396246
+6,"4 + care history, symptoms, education, region",Centralized,0.7417199540908345,1.3138849222269713
+6,5 + earlier Hb on record (main model),Centralized,0.7523774389244139,1.2794078808015803
+6,5 + earlier Hb on record (main model),FedAvg,0.7510657484833579,1.278760744263472
+6,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6414166256763404,2.2432568249166245
+6,5 + earlier Hb on record (main model),FedProx,0.751106738809641,1.278744724539404
+6,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7548778488276767,1.2772810848286615
+6,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.721019839317921,1.3419801804782194
+6,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.7160190195113952,1.4890163763905735
+6,5 + earlier Hb on record (main model),Local-only,0.7625020495163142,1.3013708666882533
+6,5 + earlier Hb on record (main model),Gradient boosting,0.7541810132808657,1.2834548773361476
+6,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7685276274799148,
+7,1 gestational age,Centralized,0.6810043218769295,1.3204639676529737
+7,"2 + age, gravida, height, urban",Centralized,0.677629141798724,1.3181096768914826
+7,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6932290594772587,1.2915849624150455
+7,"4 + care history, symptoms, education, region",Centralized,0.7094052274130479,1.2784885127897578
+7,5 + earlier Hb on record (main model),Centralized,0.7300679152088907,1.2664152487330917
+7,5 + earlier Hb on record (main model),FedAvg,0.7287096110310765,1.2685643081405673
+7,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6240378678740481,2.110634337841729
+7,5 + earlier Hb on record (main model),FedProx,0.7287507717637375,1.268541779109305
+7,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7275571105165671,1.271193113329573
+7,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6917061123688002,1.3038634085190164
+7,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6509569870343692,1.5507051963898206
+7,5 + earlier Hb on record (main model),Local-only,0.6816628935995062,1.3845009727434145
+7,5 + earlier Hb on record (main model),Gradient boosting,0.7261988063387528,1.2622690950490718
+7,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7286272895657543,
+8,1 gestational age,Centralized,0.6154164254404102,1.2515561565970683
+8,"2 + age, gravida, height, urban",Centralized,0.6331982466297247,1.2502876729622885
+8,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6958067984451245,1.216416676411882
+8,"4 + care history, symptoms, education, region",Centralized,0.6818294599288728,1.225947278941199
+8,5 + earlier Hb on record (main model),Centralized,0.7073856587544455,1.1931330317201858
+8,5 + earlier Hb on record (main model),FedAvg,0.7110660822099082,1.191342926299422
+8,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5814655528905799,2.247035617541598
+8,5 + earlier Hb on record (main model),FedProx,0.7110660822099082,1.1913400918378447
+8,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7124720866760399,1.1843030213012449
+8,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7175998676701679,1.2215688872346373
+8,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6812091638408735,1.3042819633946456
+8,5 + earlier Hb on record (main model),Local-only,0.6307997684227937,1.297540723092389
+8,5 + earlier Hb on record (main model),Gradient boosting,0.6989909850301878,1.2106390033988934
+8,5 + earlier Hb on record (main model),Logistic on yes/no label,0.687867008518733,
+9,1 gestational age,Centralized,0.6565834091472996,1.2971852113668514
+9,"2 + age, gravida, height, urban",Centralized,0.6391117360019849,1.3076205517216344
+9,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6896865437101978,1.2761475389551002
+9,"4 + care history, symptoms, education, region",Centralized,0.6940699693987263,1.2706588506446062
+9,5 + earlier Hb on record (main model),Centralized,0.6970060375485899,1.2770339692813917
+9,5 + earlier Hb on record (main model),FedAvg,0.6968406252584567,1.2790188525878836
+9,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6107848813166818,2.0916740220836854
+9,5 + earlier Hb on record (main model),FedProx,0.6969233314035234,1.2790091732493103
+9,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7014721693821853,1.274980186029512
+9,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6644611694648913,1.313172669481218
+9,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6072285170788191,1.4901715219525091
+9,5 + earlier Hb on record (main model),Local-only,0.639980150525184,1.3643984254287973
+9,5 + earlier Hb on record (main model),Gradient boosting,0.65300636837317,1.3232376701265445
+9,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6836903481928709,
+10,1 gestational age,Centralized,0.6522329697468615,1.3865765776580965
+10,"2 + age, gravida, height, urban",Centralized,0.6689442272072443,1.381017586944203
+10,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6667627083762091,1.3526286056821102
+10,"4 + care history, symptoms, education, region",Centralized,0.6995266515743981,1.3368064948956588
+10,5 + earlier Hb on record (main model),Centralized,0.7230294299238527,1.304978791289091
+10,5 + earlier Hb on record (main model),FedAvg,0.7241819304383618,1.3032274509890094
+10,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6211977773204364,2.2250985881610794
+10,5 + earlier Hb on record (main model),FedProx,0.7242642519036838,1.3032321657980983
+10,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7152912121835768,1.3245351812212072
+10,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7018316526034164,1.3300903239780502
+10,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5122453179666597,1.739356595786068
+10,5 + earlier Hb on record (main model),Local-only,0.687631199835357,1.3748651373772551
+10,5 + earlier Hb on record (main model),Gradient boosting,0.7088289771557934,1.3050315216105168
+10,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7105577279275571,
+11,1 gestational age,Centralized,0.6987445976538382,1.2246083053263852
+11,"2 + age, gravida, height, urban",Centralized,0.6949989709816834,1.2211827201563556
+11,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7133978184811689,1.2024556616092512
+11,"4 + care history, symptoms, education, region",Centralized,0.7200246964395965,1.192831047476563
+11,5 + earlier Hb on record (main model),Centralized,0.7534883720930232,1.172607600002562
+11,5 + earlier Hb on record (main model),FedAvg,0.7527063181724635,1.172488760162191
+11,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6154352747478906,2.3461669821901854
+11,5 + earlier Hb on record (main model),FedProx,0.7527474789051245,1.1724997988153483
+11,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7569870343692118,1.1776195935238318
+11,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7110516567194896,1.2113497981556962
+11,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6584070796460177,1.4757133642328322
+11,5 + earlier Hb on record (main model),Local-only,0.6880016464293064,1.3007525584527808
+11,5 + earlier Hb on record (main model),Gradient boosting,0.753200246964396,1.1852482727058065
+11,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7538176579543115,
+12,1 gestational age,Centralized,0.6110632890637809,1.1789974107989487
+12,"2 + age, gravida, height, urban",Centralized,0.6049352352844728,1.1869416416352723
+12,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6519511395310706,1.149399653396694
+12,"4 + care history, symptoms, education, region",Centralized,0.6612149532710281,1.1435796522733241
+12,5 + earlier Hb on record (main model),Centralized,0.6976963436628956,1.128988702440492
+12,5 + earlier Hb on record (main model),FedAvg,0.6979422856205936,1.1305478586852495
+12,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6254303984259715,1.826257257297182
+12,5 + earlier Hb on record (main model),FedProx,0.6979832759468766,1.1305374775942523
+12,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6945400885391048,1.125344926594356
+12,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6974913920314806,1.1775914038316728
+12,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6215363174290868,1.3063482029835058
+12,5 + earlier Hb on record (main model),Local-only,0.6387522544679456,1.211134194746506
+12,5 + earlier Hb on record (main model),Gradient boosting,0.6937612723397277,1.157624423623203
+12,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6980242662731595,
+13,1 gestational age,Centralized,0.6714084856504838,1.3438086064981556
+13,"2 + age, gravida, height, urban",Centralized,0.6603258622115623,1.3513269541676771
+13,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7084194855677777,1.3084133521735455
+13,"4 + care history, symptoms, education, region",Centralized,0.691754197336862,1.3184872678950192
+13,5 + earlier Hb on record (main model),Centralized,0.701596228599785,1.3030206092766754
+13,5 + earlier Hb on record (main model),FedAvg,0.7028368207757837,1.3024682868798305
+13,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5683152758249939,2.329412255783463
+13,5 + earlier Hb on record (main model),FedProx,0.7029195269208504,1.3024599934500192
+13,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6965098006781905,1.2975215495353607
+13,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6945662062691259,1.3019897323391307
+13,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5581010669092714,1.5869480869998953
+13,5 + earlier Hb on record (main model),Local-only,0.7007691671491192,1.3713853969427123
+13,5 + earlier Hb on record (main model),Gradient boosting,0.6983293358696552,1.2999166560674276
+13,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6838557604830039,
+14,1 gestational age,Centralized,0.6498842113969068,1.419143448249413
+14,"2 + age, gravida, height, urban",Centralized,0.6621453974030269,1.4192468287725812
+14,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7211148788354975,1.3864751835485063
+14,"4 + care history, symptoms, education, region",Centralized,0.7338516251757505,1.377140960687048
+14,5 + earlier Hb on record (main model),Centralized,0.7332313290877515,1.3516382931103053
+14,5 + earlier Hb on record (main model),FedAvg,0.7329418575800183,1.3524512634669978
+14,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6594160946158298,2.1570302821787153
+14,5 + earlier Hb on record (main model),FedProx,0.7329418575800183,1.3524390772657149
+14,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7142916218675047,1.3752856953096664
+14,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.724340418493094,1.392877357728797
+14,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6568935571912994,1.4933417021684232
+14,5 + earlier Hb on record (main model),Local-only,0.6582168555123645,1.4564010658452935
+14,5 + earlier Hb on record (main model),Gradient boosting,0.6843933504259366,1.4113106519017609
+14,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7327764452898851,
+15,1 gestational age,Centralized,0.6915620498044865,1.2721538248321373
+15,"2 + age, gravida, height, urban",Centralized,0.6943403992591068,1.2769734073335481
+15,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7184605885984771,1.2490667040707115
+15,"4 + care history, symptoms, education, region",Centralized,0.7210948754887837,1.234614087385331
+15,5 + earlier Hb on record (main model),Centralized,0.7695822185634905,1.195558068205063
+15,5 + earlier Hb on record (main model),FedAvg,0.7669067709405227,1.1994856160284384
+15,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5947725869520477,2.3000009006154665
+15,5 + earlier Hb on record (main model),FedProx,0.7669067709405227,1.1994700186672949
+15,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7564519448446183,1.2057348860668686
+15,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7057419222062152,1.2313055638457833
+15,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5653838238320642,1.622259193142708
+15,5 + earlier Hb on record (main model),Local-only,0.7112986211154558,1.2684163130028474
+15,5 + earlier Hb on record (main model),Gradient boosting,0.7526239967071414,1.206438451834589
+15,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7562049804486519,
+16,1 gestational age,Centralized,0.6398999836038695,1.2815029212570677
+16,"2 + age, gravida, height, urban",Centralized,0.6389162157730774,1.283255634386441
+16,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6507214297425807,1.2717841004122126
+16,"4 + care history, symptoms, education, region",Centralized,0.6710526315789473,1.260095986320056
+16,5 + earlier Hb on record (main model),Centralized,0.6604361370716512,1.2461081206370268
+16,5 + earlier Hb on record (main model),FedAvg,0.659698311198557,1.2469503109047595
+16,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5764469585177898,2.2592437022004574
+16,5 + earlier Hb on record (main model),FedProx,0.659657320872274,1.2469350678717364
+16,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6562961141170685,1.2616989279347375
+16,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6594523692408591,1.2782870590798976
+16,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5929660600098378,1.4073117819090137
+16,5 + earlier Hb on record (main model),Local-only,0.6242006886374816,1.374156661449248
+16,5 + earlier Hb on record (main model),Gradient boosting,0.6491637973438268,1.2734308916170303
+16,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6597393015248401,
+17,1 gestational age,Centralized,0.6469894963195766,1.4071553724947377
+17,"2 + age, gravida, height, urban",Centralized,0.6387395583491853,1.4141838548846601
+17,"3 + weight, BMI, blood pressure, pulse",Centralized,0.720618641965098,1.361749274380197
+17,"4 + care history, symptoms, education, region",Centralized,0.7341410966834837,1.350046461057703
+17,5 + earlier Hb on record (main model),Centralized,0.7348027458440162,1.3504250522019885
+17,5 + earlier Hb on record (main model),FedAvg,0.7383177570093459,1.3481828673040566
+17,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5998263170953602,2.413200527608118
+17,5 + earlier Hb on record (main model),FedProx,0.7383591100818792,1.3481925589193835
+17,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7281035480936233,1.3501825521554456
+17,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7132577950541726,1.3913844909230555
+17,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6446530477214456,1.6545381743962193
+17,5 + earlier Hb on record (main model),Local-only,0.6807542800430073,1.4450055438468192
+17,5 + earlier Hb on record (main model),Gradient boosting,0.7156976263336366,1.352154051168912
+17,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7331486229426847,
+18,1 gestational age,Centralized,0.6822843437267389,1.3067744778849941
+18,"2 + age, gravida, height, urban",Centralized,0.6820775783640726,1.3066283142708093
+18,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7026714084856506,1.2844915376859625
+18,"4 + care history, symptoms, education, region",Centralized,0.698163923579522,1.297027749717246
+18,5 + earlier Hb on record (main model),Centralized,0.7253328922338931,1.2754436151721857
+18,5 + earlier Hb on record (main model),FedAvg,0.7244231246381606,1.273634054206021
+18,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6561905549582334,2.0880640343908463
+18,5 + earlier Hb on record (main model),FedProx,0.7244231246381606,1.273634885882731
+18,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7155322140435034,1.2799571379960653
+18,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7029608799933836,1.2901651793297015
+18,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6488710611198413,1.4807874755934982
+18,5 + earlier Hb on record (main model),Local-only,0.6863782979075345,1.304525620656689
+18,5 + earlier Hb on record (main model),Gradient boosting,0.7049458274749814,1.2795695328848788
+18,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7336448598130841,
+19,1 gestational age,Centralized,0.6280922000411607,1.2938972466617595
+19,"2 + age, gravida, height, urban",Centralized,0.6225972422309117,1.2917192024408422
+19,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6561432393496605,1.2602813098407097
+19,"4 + care history, symptoms, education, region",Centralized,0.671619674830212,1.2576851955378532
+19,5 + earlier Hb on record (main model),Centralized,0.6991150442477876,1.2257974972105108
+19,5 + earlier Hb on record (main model),FedAvg,0.6991973657131099,1.2262230051800764
+19,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6510804692323524,1.858033224886577
+19,5 + earlier Hb on record (main model),FedProx,0.6991150442477876,1.2262038415469931
+19,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.692529327022021,1.236759567949921
+19,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6741716402551965,1.241030762711597
+19,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6543321671125746,1.4633857005424267
+19,5 + earlier Hb on record (main model),Local-only,0.6998147767030253,1.255412430496088
+19,5 + earlier Hb on record (main model),Gradient boosting,0.6823214653220827,1.2718109471732562
+19,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6950401317143446,
+20,1 gestational age,Centralized,0.6894162977537301,1.390229263127976
+20,"2 + age, gravida, height, urban",Centralized,0.6827348745696016,1.3909522529995944
+20,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7332349565502542,1.3482298030711142
+20,"4 + care history, symptoms, education, region",Centralized,0.7327840629611413,1.3490473652438952
+20,5 + earlier Hb on record (main model),Centralized,0.7567634038366945,1.3220797632270613
+20,5 + earlier Hb on record (main model),FedAvg,0.7593457943925234,1.3184202931956068
+20,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6415805869814724,2.1733084685465127
+20,5 + earlier Hb on record (main model),FedProx,0.7593457943925234,1.3184335637350029
+20,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7583210362354484,1.3204198905478661
+20,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7460239383505493,1.3362366112126431
+20,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5845220527955403,1.6106054422481542
+20,5 + earlier Hb on record (main model),Local-only,0.7019593375963271,1.3808766502101846
+20,5 + earlier Hb on record (main model),Gradient boosting,0.750860796851943,1.323191988475049
+20,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7584849975405804,
+21,1 gestational age,Centralized,0.6708170405433216,1.2448124629560378
+21,"2 + age, gravida, height, urban",Centralized,0.6662687795842765,1.2406642818743632
+21,"3 + weight, BMI, blood pressure, pulse",Centralized,0.675694587363655,1.2260718929212153
+21,"4 + care history, symptoms, education, region",Centralized,0.6767647664128422,1.2353139398521082
+21,5 + earlier Hb on record (main model),Centralized,0.6961926322288536,1.222129405352221
+21,5 + earlier Hb on record (main model),FedAvg,0.6951224531796667,1.222931659383807
+21,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6306235850998148,2.0711134820868304
+21,5 + earlier Hb on record (main model),FedProx,0.6950812924470056,1.222912307390506
+21,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6743362831858407,1.2397102948624077
+21,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6809220004116073,1.24817165028139
+21,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6095081292447005,1.4813169776370816
+21,5 + earlier Hb on record (main model),Local-only,0.675571105165672,1.2504135206987477
+21,5 + earlier Hb on record (main model),Gradient boosting,0.677629141798724,1.247801513199387
+21,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6870137888454415,
+22,1 gestational age,Centralized,0.6308088083967894,1.3106743280406865
+22,"2 + age, gravida, height, urban",Centralized,0.6142416135007203,1.3289807733801895
+22,"3 + weight, BMI, blood pressure, pulse",Centralized,0.662646635110105,1.2967955729777858
+22,"4 + care history, symptoms, education, region",Centralized,0.6780407491253344,1.273547297440649
+22,5 + earlier Hb on record (main model),Centralized,0.707470672977979,1.2487555333741802
+22,5 + earlier Hb on record (main model),FedAvg,0.7082527268985388,1.2467820969835284
+22,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.628977155793373,2.2406291837961136
+22,5 + earlier Hb on record (main model),FedProx,0.7081704054332167,1.2467784147713792
+22,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7004321876929409,1.2588746090807692
+22,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6891541469438155,1.2687194283200869
+22,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6027166083556287,1.47995164193398
+22,5 + earlier Hb on record (main model),Local-only,0.6448651986005351,1.3716179265875916
+22,5 + earlier Hb on record (main model),Gradient boosting,0.7062770117308087,1.2697330862819591
+22,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7117102284420662,
+23,1 gestational age,Centralized,0.6333016293110578,1.3655128855936158
+23,"2 + age, gravida, height, urban",Centralized,0.647134232073443,1.3709404482063667
+23,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6320817136713258,1.3589042703326182
+23,"4 + care history, symptoms, education, region",Centralized,0.6551567281449012,1.34597135394699
+23,5 + earlier Hb on record (main model),Centralized,0.6757505582664792,1.3072114716842873
+23,5 + earlier Hb on record (main model),FedAvg,0.6716152510131503,1.3095897124763753
+23,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5758415350260524,2.42463834356019
+23,5 + earlier Hb on record (main model),FedProx,0.6716566040856835,1.3096052733043824
+23,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6679761806302208,1.305794348348655
+23,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6667355884542222,1.3187675705927897
+23,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6548672566371682,1.4063925600522593
+23,5 + earlier Hb on record (main model),Local-only,0.6458109337523779,1.3897122349922284
+23,5 + earlier Hb on record (main model),Gradient boosting,0.6541642544041022,1.3373860978487648
+23,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6679761806302208,
+24,1 gestational age,Centralized,0.6371474650566538,1.252961188643383
+24,"2 + age, gravida, height, urban",Centralized,0.659002563890497,1.2523656833837926
+24,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7371185179058805,1.1948959464125144
+24,"4 + care history, symptoms, education, region",Centralized,0.7420395335373419,1.184846659718295
+24,5 + earlier Hb on record (main model),Centralized,0.7433628318584071,1.1917909809798168
+24,5 + earlier Hb on record (main model),FedAvg,0.7458026631378712,1.1936122827348277
+24,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5970143081630965,2.0083624682837264
+24,5 + earlier Hb on record (main model),FedProx,0.7458440162104045,1.1935935698751292
+24,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7430320072781407,1.2067947898636744
+24,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6908444297411298,1.253711220261999
+24,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5960218344222976,1.447635046417416
+24,5 + earlier Hb on record (main model),Local-only,0.6939459101811265,1.2738104882046484
+24,5 + earlier Hb on record (main model),Gradient boosting,0.7073029526093788,1.239654867919263
+24,5 + earlier Hb on record (main model),Logistic on yes/no label,0.743941774873873,
+25,1 gestational age,Centralized,0.6239761267750566,1.3070583855566964
+25,"2 + age, gravida, height, urban",Centralized,0.6366742128009879,1.3036064299560444
+25,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6607944021403581,1.2775067896804468
+25,"4 + care history, symptoms, education, region",Centralized,0.6665157439802428,1.2686207397880407
+25,5 + earlier Hb on record (main model),Centralized,0.698621115455855,1.2506796823801858
+25,5 + earlier Hb on record (main model),FedAvg,0.6982506688619057,1.2497058868411637
+25,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.597118748713727,2.0657343631499674
+25,5 + earlier Hb on record (main model),FedProx,0.6981683473965836,1.2497004875434108
+25,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6893187898744597,1.2619156055281633
+25,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6901420045276806,1.283987743366388
+25,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.631734924881663,1.5690181380642994
+25,5 + earlier Hb on record (main model),Local-only,0.6680798518213624,1.3201014807606313
+25,5 + earlier Hb on record (main model),Gradient boosting,0.699444330109076,1.249634142264545
+25,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7082115661658778,
+26,1 gestational age,Centralized,0.6448393179209706,1.3624561156652466
+26,"2 + age, gravida, height, urban",Centralized,0.645392687325791,1.3733954048239474
+26,"3 + weight, BMI, blood pressure, pulse",Centralized,0.690523036563371,1.340826001787843
+26,"4 + care history, symptoms, education, region",Centralized,0.7009345794392523,1.3273200557656695
+26,5 + earlier Hb on record (main model),Centralized,0.7325791113297262,1.2937216746213447
+26,5 + earlier Hb on record (main model),FedAvg,0.7343416953598951,1.2939789922344742
+26,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6226020659124446,2.075019977940595
+26,5 + earlier Hb on record (main model),FedProx,0.7343416953598951,1.2939659021554129
+26,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7310214789309722,1.2960528582843112
+26,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7214297425807509,1.3288387178289722
+26,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.61706837186424,1.4702068358614537
+26,5 + earlier Hb on record (main model),Local-only,0.705566486309231,1.324229629795134
+26,5 + earlier Hb on record (main model),Gradient boosting,0.721716674864732,1.2977068440049886
+26,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7240121331365797,
+27,1 gestational age,Centralized,0.6709816834739658,1.33230622715029
+27,"2 + age, gravida, height, urban",Centralized,0.6690265486725664,1.3307493077238093
+27,"3 + weight, BMI, blood pressure, pulse",Centralized,0.703519242642519,1.306807601357745
+27,"4 + care history, symptoms, education, region",Centralized,0.7197777320436304,1.287207206775398
+27,5 + earlier Hb on record (main model),Centralized,0.7434863140563903,1.2599602215464063
+27,5 + earlier Hb on record (main model),FedAvg,0.7417987240172874,1.2594182400268392
+27,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5959250874665569,2.4869424799746245
+27,5 + earlier Hb on record (main model),FedProx,0.7418810454826096,1.25943618747121
+27,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7295739864169584,1.2712318588598077
+27,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7098991562049803,1.297859488759191
+27,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5785552582835974,1.6141707906273364
+27,5 + earlier Hb on record (main model),Local-only,0.7009261164848735,1.3160527136084685
+27,5 + earlier Hb on record (main model),Gradient boosting,0.7231940728544968,1.2609624303371973
+27,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7324963984358921,
+28,1 gestational age,Centralized,0.6681002398478207,1.2794858584601985
+28,"2 + age, gravida, height, urban",Centralized,0.6756264990488794,1.2752908448138096
+28,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7015548755272517,1.2415756531718067
+28,"4 + care history, symptoms, education, region",Centralized,0.7108593168472417,1.235000234668051
+28,5 + earlier Hb on record (main model),Centralized,0.726201306757092,1.218052742700801
+28,5 + earlier Hb on record (main model),FedAvg,0.7255396575965594,1.2169829940123529
+28,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6387809114217186,2.2318576208265997
+28,5 + earlier Hb on record (main model),FedProx,0.7255810106690928,1.2169729473452302
+28,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7305020263005542,1.2192061158267171
+28,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7052766520552478,1.2496218360150997
+28,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.7047390621123151,1.3685135423781705
+28,5 + earlier Hb on record (main model),Local-only,0.6951865023571251,1.2671793136311245
+28,5 + earlier Hb on record (main model),Gradient boosting,0.6771979158051444,1.2691748144517208
+28,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7266148374824251,
+29,1 gestational age,Centralized,0.6624555454470267,1.2830268972909138
+29,"2 + age, gravida, height, urban",Centralized,0.6743032007278141,1.2807259632322971
+29,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7161111570589694,1.2386206768273111
+29,"4 + care history, symptoms, education, region",Centralized,0.7116863782979076,1.2500961980069325
+29,5 + earlier Hb on record (main model),Centralized,0.7048217682573815,1.240491751904299
+29,5 + earlier Hb on record (main model),FedAvg,0.7041601190968488,1.2411326911013432
+29,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6328674220494582,2.088495652292173
+29,5 + earlier Hb on record (main model),FedProx,0.7042014721693822,1.2411122483712171
+29,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.705193945910181,1.2379685331002486
+29,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6974195682739228,1.2329536901370657
+29,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6092548176329502,1.3391701091735675
+29,5 + earlier Hb on record (main model),Local-only,0.6823256967992722,1.3075440068758433
+29,5 + earlier Hb on record (main model),Gradient boosting,0.6592506823256967,1.2954838963505295
+29,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6904722520883302,
+30,1 gestational age,Centralized,0.5985407443843254,1.364362635799223
+30,"2 + age, gravida, height, urban",Centralized,0.6047712739793409,1.3659167780559867
+30,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6210034431874077,1.338238845213215
+30,"4 + care history, symptoms, education, region",Centralized,0.6421134612231514,1.339553089991747
+30,5 + earlier Hb on record (main model),Centralized,0.6688801442859484,1.3231493449735892
+30,5 + earlier Hb on record (main model),FedAvg,0.6692490572224954,1.3234023181656327
+30,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6069027709460566,2.301563444117046
+30,5 + earlier Hb on record (main model),FedProx,0.6692490572224954,1.323380256466938
+30,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6648630923102148,1.3298859627086173
+30,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6460075422200361,1.3655617551789538
+30,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5996884735202491,1.4145913900716003
+30,5 + earlier Hb on record (main model),Local-only,0.6506804394162977,1.3880810432204194
+30,5 + earlier Hb on record (main model),Gradient boosting,0.6628135759960649,1.3294812856580014
+30,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6535087719298247,
+31,1 gestational age,Centralized,0.6778143650956986,1.31840995392135
+31,"2 + age, gravida, height, urban",Centralized,0.6701790491870756,1.3203658266434102
+31,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7162790697674419,1.2742402162035413
+31,"4 + care history, symptoms, education, region",Centralized,0.7288742539617205,1.2550224388898623
+31,5 + earlier Hb on record (main model),Centralized,0.7571928380325169,1.2062358147853216
+31,5 + earlier Hb on record (main model),FedAvg,0.7555052479934142,1.2092779914475351
+31,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6747478905124511,1.8774423432462635
+31,5 + earlier Hb on record (main model),FedProx,0.7556287301913973,1.2092454729720286
+31,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.766165877752624,1.204703001371575
+31,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7370652397612677,1.2433818321952912
+31,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6473760032928586,1.417709073629585
+31,5 + earlier Hb on record (main model),Local-only,0.7302325581395349,1.2569398311733846
+31,5 + earlier Hb on record (main model),Gradient boosting,0.7354599711874871,1.2332107245327446
+31,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7586746244083145,
+32,1 gestational age,Centralized,0.6738011936612472,1.293861477537378
+32,"2 + age, gravida, height, urban",Centralized,0.682691911916032,1.2923377630180926
+32,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7368594360979626,1.2448922411360324
+32,"4 + care history, symptoms, education, region",Centralized,0.7460794402140357,1.2417858819379928
+32,5 + earlier Hb on record (main model),Centralized,0.7524181930438362,1.2261841121810435
+32,5 + earlier Hb on record (main model),FedAvg,0.7536530150236674,1.2260558551883785
+32,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6146120600946697,2.2172475307595243
+32,5 + earlier Hb on record (main model),FedProx,0.7536530150236674,1.2260462574894637
+32,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.757192838032517,1.2198986289760274
+32,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7489606915003085,1.2294364284648351
+32,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6575838649927968,1.5934608895477307
+32,5 + earlier Hb on record (main model),Local-only,0.6882074500926116,1.3083406352375384
+32,5 + earlier Hb on record (main model),Gradient boosting,0.7118748713727104,1.2579523176076355
+32,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7503601564107841,
+33,1 gestational age,Centralized,0.6377264080721198,1.3293029459936452
+33,"2 + age, gravida, height, urban",Centralized,0.626953932677198,1.3389955679353371
+33,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6649160532627574,1.2997606368079313
+33,"4 + care history, symptoms, education, region",Centralized,0.6692581258787529,1.2983182530199397
+33,5 + earlier Hb on record (main model),Centralized,0.6795963940120751,1.2864221306371586
+33,5 + earlier Hb on record (main model),FedAvg,0.678438507981143,1.286542014483892
+33,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5682739227524605,2.3816557971648873
+33,5 + earlier Hb on record (main model),FedProx,0.6785625671987429,1.2865441314765522
+33,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6930361425853941,1.285852390569699
+33,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6876188900835333,1.3010683835977832
+33,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6633859895790258,1.4636461699904386
+33,5 + earlier Hb on record (main model),Local-only,0.6214126209577372,1.4080642889497252
+33,5 + earlier Hb on record (main model),Gradient boosting,0.6632619303614259,1.3119542198959364
+33,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6856752956744687,
+34,1 gestational age,Centralized,0.6709122487800844,1.2689089062626546
+34,"2 + age, gravida, height, urban",Centralized,0.682863286742205,1.2715489204570658
+34,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6950210900669921,1.2784971198095776
+34,"4 + care history, symptoms, education, region",Centralized,0.6966338598957902,1.2647242134866707
+34,5 + earlier Hb on record (main model),Centralized,0.7223141179389628,1.2506143661360956
+34,5 + earlier Hb on record (main model),FedAvg,0.7195021090066992,1.2507187812245069
+34,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6213712678852039,2.1550457602014603
+34,5 + earlier Hb on record (main model),FedProx,0.7195434620792325,1.2507246044883344
+34,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.712182615168307,1.2554891370567156
+34,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7187164006285668,1.2506304042542018
+34,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6756264990488794,1.4251960008143398
+34,5 + earlier Hb on record (main model),Local-only,0.6666942353816888,1.312627921156469
+34,5 + earlier Hb on record (main model),Gradient boosting,0.7344719212637498,1.231665803252875
+34,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7128442643288396,
+35,1 gestational age,Centralized,0.6694175756328462,1.3225085604880846
+35,"2 + age, gravida, height, urban",Centralized,0.6697262811278042,1.3304062305298403
+35,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7036838855731633,1.291040481768556
+35,"4 + care history, symptoms, education, region",Centralized,0.7035192426425191,1.2877542303616234
+35,5 + earlier Hb on record (main model),Centralized,0.7099814776703025,1.2648595029025995
+35,5 + earlier Hb on record (main model),FedAvg,0.7097345132743363,1.264554194378974
+35,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6113192014817863,2.0342793367985186
+35,5 + earlier Hb on record (main model),FedProx,0.7097345132743362,1.2645505043167622
+35,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6946696851203951,1.2717700297140824
+35,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6857789668656101,1.2903579132620637
+35,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6035398230088496,1.4444440528531024
+35,5 + earlier Hb on record (main model),Local-only,0.6650339576044453,1.3376253627172185
+35,5 + earlier Hb on record (main model),Gradient boosting,0.687590039102696,1.2729718091345186
+35,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6959456678328875,
+36,1 gestational age,Centralized,0.6225815707493032,1.3989373535576108
+36,"2 + age, gravida, height, urban",Centralized,0.646786358419413,1.3949708757882124
+36,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6857681587145434,1.3676293791498684
+36,"4 + care history, symptoms, education, region",Centralized,0.7180275454992622,1.3479750349118975
+36,5 + earlier Hb on record (main model),Centralized,0.7315133628463684,1.3287478069375624
+36,5 + earlier Hb on record (main model),FedAvg,0.7325791113297262,1.3293913322306832
+36,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6526069847515985,2.2899273256140944
+36,5 + earlier Hb on record (main model),FedProx,0.7325381210034432,1.32936742123771
+36,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7224135104115428,1.3369202345267168
+36,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7103213641580587,1.3553610899964719
+36,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.587637317593048,1.6624963110672102
+36,5 + earlier Hb on record (main model),Local-only,0.7077389736022299,1.3782352774757118
+36,5 + earlier Hb on record (main model),Gradient boosting,0.7121249385145105,1.3533303432017763
+36,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7294228562059353,
+37,1 gestational age,Centralized,0.6948343280510393,1.2791179009615083
+37,"2 + age, gravida, height, urban",Centralized,0.6881251286272896,1.282395015154949
+37,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7329491664951635,1.2329811249759237
+37,"4 + care history, symptoms, education, region",Centralized,0.7351718460588598,1.224313791281233
+37,5 + earlier Hb on record (main model),Centralized,0.7694175756328463,1.198534718890763
+37,5 + earlier Hb on record (main model),FedAvg,0.7634904301296563,1.2028111855355486
+37,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6142827742333814,2.1870410883541713
+37,5 + earlier Hb on record (main model),FedProx,0.7634904301296563,1.2027835101442503
+37,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7625848940111134,1.2189212996912033
+37,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7534472113603623,1.2358403554865118
+37,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5823832064210742,1.5503757549142305
+37,5 + earlier Hb on record (main model),Local-only,0.693599506071208,1.3311936426881603
+37,5 + earlier Hb on record (main model),Gradient boosting,0.7396172051862523,1.2193676713385562
+37,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7687590039102696,
+38,1 gestational age,Centralized,0.6275742287651974,1.278596041973239
+38,"2 + age, gravida, height, urban",Centralized,0.6489951203374411,1.2777582843116149
+38,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6934083202381937,1.2434668685937162
+38,"4 + care history, symptoms, education, region",Centralized,0.6882391861715327,1.2454811560639307
+38,5 + earlier Hb on record (main model),Centralized,0.7110660822099082,1.2309370639876493
+38,5 + earlier Hb on record (main model),FedAvg,0.7113555537176414,1.2295590137605885
+38,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6028037383177571,2.098208109986604
+38,5 + earlier Hb on record (main model),FedProx,0.7114796129352411,1.2295612374560945
+38,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7122653213133736,1.2215337583676742
+38,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6950624431395253,1.2472691174391404
+38,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6901827805805972,1.4079510858562316
+38,5 + earlier Hb on record (main model),Local-only,0.6552394342899677,1.3313031653558147
+38,5 + earlier Hb on record (main model),Gradient boosting,0.6629724588536928,1.269844438097063
+38,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7058555950707137,
+39,1 gestational age,Centralized,0.6497808287155736,1.280959629393711
+39,"2 + age, gravida, height, urban",Centralized,0.6520552477049044,1.2769991456187677
+39,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6484161773219751,1.2706694406538432
+39,"4 + care history, symptoms, education, region",Centralized,0.6554461996526343,1.270863844740636
+39,5 + earlier Hb on record (main model),Centralized,0.6802166901000744,1.2442616888976237
+39,5 + earlier Hb on record (main model),FedAvg,0.680878339260607,1.246454812322934
+39,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6010255561988256,2.287798756516444
+39,5 + earlier Hb on record (main model),FedProx,0.6809196923331403,1.246440328571726
+39,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6775287403854107,1.2580725620938549
+39,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6651641716979572,1.2813192885479174
+39,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5428004300719543,1.5396829919908743
+39,5 + earlier Hb on record (main model),Local-only,0.6415515672814489,1.3272240840748957
+39,5 + earlier Hb on record (main model),Gradient boosting,0.6908030766685966,1.251845531162724
+39,5 + earlier Hb on record (main model),Logistic on yes/no label,0.671284426432884,
+40,1 gestational age,Centralized,0.6683472700442695,1.2211642794952784
+40,"2 + age, gravida, height, urban",Centralized,0.6795376291195279,1.2242282985661943
+40,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6944171175602558,1.185978056785908
+40,"4 + care history, symptoms, education, region",Centralized,0.7122479094933596,1.1723910249489198
+40,5 + earlier Hb on record (main model),Centralized,0.7331939662239711,1.1708835535526214
+40,5 + earlier Hb on record (main model),FedAvg,0.7306525659944253,1.1734112043155065
+40,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6085833743236595,2.114682503093924
+40,5 + earlier Hb on record (main model),FedProx,0.7305705853418594,1.1734047988004648
+40,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7232743072634858,1.1734876819469007
+40,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7169617970159042,1.1809527237207893
+40,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6480160682079029,1.4449447626372163
+40,5 + earlier Hb on record (main model),Local-only,0.7104853254631907,1.2297892665541172
+40,5 + earlier Hb on record (main model),Gradient boosting,0.7150352516806033,1.1981193140098196
+40,5 + earlier Hb on record (main model),Logistic on yes/no label,0.735202492211838,
+41,1 gestational age,Centralized,0.6575221238938054,1.2381464355679028
+41,"2 + age, gravida, height, urban",Centralized,0.6710022638402962,1.2374589758921923
+41,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6975509364066682,1.202574728449601
+41,"4 + care history, symptoms, education, region",Centralized,0.6919942374974275,1.2007243368304281
+41,5 + earlier Hb on record (main model),Centralized,0.7001440625643136,1.181720131875601
+41,5 + earlier Hb on record (main model),FedAvg,0.6994443301090759,1.1826807000347794
+41,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6088083967894629,2.054574411159877
+41,5 + earlier Hb on record (main model),FedProx,0.699403169376415,1.18266511890633
+41,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7061123688001646,1.183282186845078
+41,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.688577896686561,1.2073865242996895
+41,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6011525005145092,1.350815373633433
+41,5 + earlier Hb on record (main model),Local-only,0.6807985182136242,1.2484743496637447
+41,5 + earlier Hb on record (main model),Gradient boosting,0.6700144062564314,1.2288525164327333
+41,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7043424572957399,
+42,1 gestational age,Centralized,0.7071825478493518,1.309998434932714
+42,"2 + age, gravida, height, urban",Centralized,0.7010495986828565,1.3150024120596193
+42,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6873430747067297,1.3182740517282416
+42,"4 + care history, symptoms, education, region",Centralized,0.6926939699526652,1.307790108251456
+42,5 + earlier Hb on record (main model),Centralized,0.7077587981066062,1.3098476399092571
+42,5 + earlier Hb on record (main model),FedAvg,0.7028195101872813,1.312390345621628
+42,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6564313644782878,2.2592323418695663
+42,5 + earlier Hb on record (main model),FedProx,0.7029429923852644,1.3123759748107606
+42,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6931055772792756,1.3249931779681623
+42,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6887837003498662,1.3668289176400341
+42,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6303766207038485,1.5849969772702177
+42,5 + earlier Hb on record (main model),Local-only,0.6138300061741099,1.4452412041568872
+42,5 + earlier Hb on record (main model),Gradient boosting,0.6789874459765383,1.3380758157090782
+42,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7097345132743362,
+43,1 gestational age,Centralized,0.60944090645935,1.4445506767409275
+43,"2 + age, gravida, height, urban",Centralized,0.6125630634356133,1.441964234063895
+43,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6864610040526011,1.3975491210173228
+43,"4 + care history, symptoms, education, region",Centralized,0.6924985526424613,1.389379407886053
+43,5 + earlier Hb on record (main model),Centralized,0.7080059548424448,1.3560104216535722
+43,5 + earlier Hb on record (main model),FedAvg,0.7100736084691093,1.3565561698003055
+43,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6124390042180133,2.2696611060501484
+43,5 + earlier Hb on record (main model),FedProx,0.7100736084691093,1.3565346904846238
+43,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7082127202051113,1.3670174534717654
+43,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7131337358365726,1.3636312467225462
+43,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6111570589694815,1.5724109222693041
+43,5 + earlier Hb on record (main model),Local-only,0.6836489951203373,1.4377191115918424
+43,5 + earlier Hb on record (main model),Gradient boosting,0.6946075593416592,1.3726735103433017
+43,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7042428252419155,
+44,1 gestational age,Centralized,0.6345835745595897,1.3379370346941482
+44,"2 + age, gravida, height, urban",Centralized,0.6326606566867918,1.3390329289288818
+44,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6915060789016625,1.301894655473116
+44,"4 + care history, symptoms, education, region",Centralized,0.7054834174179142,1.3008630951888078
+44,5 + earlier Hb on record (main model),Centralized,0.7412538251592095,1.2568146017745079
+44,5 + earlier Hb on record (main model),FedAvg,0.7467124307336035,1.2510688097364462
+44,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5992473740798941,2.227330710477844
+44,5 + earlier Hb on record (main model),FedProx,0.7467537838061368,1.2510887784310727
+44,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7381109916466794,1.2649479716006755
+44,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7454304854850716,1.2840638448672963
+44,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6126871226532132,1.429362914930503
+44,5 + earlier Hb on record (main model),Local-only,0.713051029691506,1.3449501693538113
+44,5 + earlier Hb on record (main model),Gradient boosting,0.7235960631874948,1.271307113721691
+44,5 + earlier Hb on record (main model),Logistic on yes/no label,0.726904308990158,
+45,1 gestational age,Centralized,0.6718666392261782,1.3565798242876357
+45,"2 + age, gravida, height, urban",Centralized,0.6873842354393909,1.3535783885081982
+45,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7284626466351101,1.3009228652540317
+45,"4 + care history, symptoms, education, region",Centralized,0.7241819304383618,1.3064904988742256
+45,5 + earlier Hb on record (main model),Centralized,0.7255402346161761,1.2955152360323028
+45,5 + earlier Hb on record (main model),FedAvg,0.7239349660423955,1.2972345716178382
+45,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6681210125540235,2.0886394736490446
+45,5 + earlier Hb on record (main model),FedProx,0.7238938053097346,1.297214991408336
+45,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7168553200246965,1.3065369853444864
+45,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7187075529944433,1.3284831337667262
+45,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6340810866433424,1.473077237508707
+45,5 + earlier Hb on record (main model),Local-only,0.7080880839678946,1.3474897851176382
+45,5 + earlier Hb on record (main model),Gradient boosting,0.7418398847499486,1.2716347551166511
+45,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7206421074295122,
+46,1 gestational age,Centralized,0.6402757769088291,1.3519026798936986
+46,"2 + age, gravida, height, urban",Centralized,0.6317349248816628,1.3518430423939698
+46,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6798518213624203,1.3282624354304124
+46,"4 + care history, symptoms, education, region",Centralized,0.6889483432805104,1.3222777539564776
+46,5 + earlier Hb on record (main model),Centralized,0.7149619263222884,1.3055430265693158
+46,5 + earlier Hb on record (main model),FedAvg,0.7157028195101873,1.3053528922230755
+46,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6147355422926528,2.194459248990074
+46,5 + earlier Hb on record (main model),FedProx,0.7155793373122041,1.3053450951972407
+46,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7200658571722576,1.3065133296377118
+46,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7040954928997736,1.3175675349187392
+46,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6722782465527887,1.4987386389776023
+46,5 + earlier Hb on record (main model),Local-only,0.6765178020168758,1.3468407147130905
+46,5 + earlier Hb on record (main model),Gradient boosting,0.7194484461823422,1.299870983888314
+46,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7039720107017905,
+47,1 gestational age,Centralized,0.7150153006368374,1.2119837533488707
+47,"2 + age, gravida, height, urban",Centralized,0.7087089570755105,1.2164516799467116
+47,"3 + weight, BMI, blood pressure, pulse",Centralized,0.7165246877843024,1.1819197888901725
+47,"4 + care history, symptoms, education, region",Centralized,0.6911752543213961,1.193227967991828
+47,5 + earlier Hb on record (main model),Centralized,0.6928293772227276,1.1965752579256956
+47,5 + earlier Hb on record (main model),FedAvg,0.6942767347613927,1.1947165908438864
+47,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.5557025887023407,2.2504728260655105
+47,5 + earlier Hb on record (main model),FedProx,0.6942767347613928,1.194719768506167
+47,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.6957240923000579,1.1910643558264826
+47,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7068067157389795,1.1889749121548487
+47,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6466793482755769,1.344748334577551
+47,5 + earlier Hb on record (main model),Local-only,0.6692167728062196,1.250923007809004
+47,5 + earlier Hb on record (main model),Gradient boosting,0.6610702175171616,1.2215609136366055
+47,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6919609626995284,
+48,1 gestational age,Centralized,0.5855468109526152,1.3834996281608378
+48,"2 + age, gravida, height, urban",Centralized,0.5956304312182324,1.3812513176390593
+48,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6512133136579766,1.342738254513959
+48,"4 + care history, symptoms, education, region",Centralized,0.6784308903098868,1.3247261361275195
+48,5 + earlier Hb on record (main model),Centralized,0.7054025250040991,1.282796172814365
+48,5 + earlier Hb on record (main model),FedAvg,0.7054435153303821,1.2843509689228099
+48,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6020249221183802,2.2244122675199
+48,5 + earlier Hb on record (main model),FedProx,0.705443515330382,1.2843505265419108
+48,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7108952287260207,1.2762164821839903
+48,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6969995081160846,1.2896921113070585
+48,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.5373011969175274,1.6480070459334122
+48,5 + earlier Hb on record (main model),Local-only,0.6878176750286932,1.3428829997326341
+48,5 + earlier Hb on record (main model),Gradient boosting,0.6837186424003936,1.2836420118769651
+48,5 + earlier Hb on record (main model),Logistic on yes/no label,0.6928594851615019,
+49,1 gestational age,Centralized,0.6656397320320899,1.269910761223571
+49,"2 + age, gravida, height, urban",Centralized,0.6732693739144818,1.2711103089339189
+49,"3 + weight, BMI, blood pressure, pulse",Centralized,0.6636754610867587,1.2723137578087589
+49,"4 + care history, symptoms, education, region",Centralized,0.6759159705566125,1.2638899583475565
+49,5 + earlier Hb on record (main model),Centralized,0.7149532710280375,1.232631265613415
+49,5 + earlier Hb on record (main model),FedAvg,0.7123480274584402,1.235003584853245
+49,5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6310478868579935,2.17096311219219
+49,5 + earlier Hb on record (main model),FedProx,0.7123480274584402,1.2349783795889973
+49,5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7082954263501778,1.2404850509233174
+49,5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.7115209660077745,1.233489902526711
+49,5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6788106856339426,1.378551224677933
+49,5 + earlier Hb on record (main model),Local-only,0.6386982052766521,1.355389914041794
+49,5 + earlier Hb on record (main model),Gradient boosting,0.7027954677032504,1.2762531956930485
+49,5 + earlier Hb on record (main model),Logistic on yes/no label,0.7116863782979076,

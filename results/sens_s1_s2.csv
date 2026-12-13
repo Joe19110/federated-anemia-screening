@@ -1,0 +1,9 @@
+analysis,features,method,mean,std
+S1,base,Gradient boosting,0.443,0.067
+S1,base,Random forest,0.449,0.069
+S2,base,Centralized LR,0.511,0.064
+S2,base,FedAvg,0.512,0.064
+S2,base,FedProx,0.512,0.064
+S2,extended,Centralized LR,0.553,0.078
+S2,extended,FedAvg,0.553,0.077
+S2,extended,FedProx,0.553,0.077

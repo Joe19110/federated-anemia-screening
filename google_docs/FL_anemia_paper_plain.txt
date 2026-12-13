@@ -1,0 +1,240 @@
+Federated Learning for Anemia Screening of Pregnant Women in Indonesia from Antenatal Measurements Without a Blood Test
+
+Evelyn Jane Sutjiadi
+Computer Science Department
+Bina Nusantara University
+Jakarta, Indonesia 11480
+evelyn.sutjiadi@binus.ac.id
+
+Joelliane Anggra
+Computer Science Department
+Bina Nusantara University
+Jakarta, Indonesia 11480
+joelliane.anggra@binus.ac.id
+
+Ethan Jeremy Sutjiadi
+Faculty of Medicine
+Universitas Pelita Harapan
+Tangerang, Indonesia 15810
+01071250092@student.uph.edu
+
+Nunung Nurul Qomariyah
+Computer Science Department
+Bina Nusantara University
+Jakarta, Indonesia 11480
+nunung.qomariyah@binus.edu
+
+Feri Setiawan
+Computer Science Department
+Bina Nusantara University
+Jakarta, Indonesia 11480
+feri.setiawan@binus.edu
+
+Abstract—In one Indonesian primary health center’s registers, 42% of pregnant women had no recorded hemoglobin (Hb) result. We tested whether federated learning can train an anemia screening model from routine antenatal measurements as accurately as centralized training, without moving records. Using 1,638 pregnant women from three Indonesian Family Life Survey waves, split into 12 clients by wave and region, we trained ridge regression to predict Hb. Federated averaging matched centralized training (AUROC 0.717 against 0.718; 0.698 without an earlier-survey Hb) within five rounds once Hb was standardized, also as separate processes, and beat local training (0.677). With a small neural network, training alone lost twice as much. Strong privacy noise reduced accuracy. The model transferred across regions but fell from 0.70 to 0.61 in eastern Indonesia. It compared well with pallor checks from other studies but cannot replace testing.
+
+Index Terms—federated learning, FedAvg, FedProx, differential privacy, anemia in pregnancy, screening, antenatal care, Indonesia, IFLS
+
+I. INTRODUCTION
+
+Anemia in pregnancy raises the risk of preterm birth, low birth weight and maternal death. Indonesia’s prevalence fell from 48.9% in 2018 [1] to 27.7% in 2023 [2], which still leaves more than one in four pregnant women affected. The national antenatal program asks every pregnant woman to have her Hb tested [3]. In the registers we audited, 944 of 2,259 women had no recorded Hb result.
+
+A screening model could help here. A health worker already measures weight, height and blood pressure at each antenatal visit and records the woman’s pregnancy history. If those routine measurements could flag women likely to be anemic, a Puskesmas short of test strips could test them first. Building such a model needs data from many facilities, and health records in Indonesia are kept per facility. Federated learning (FL) trains a shared model by exchanging model weights instead of patient rows [4], so it suits this setting, but its accuracy can drop when sites hold different kinds of patients [5].
+
+A. Previous work on predicting anemia in pregnancy
+
+Most models of anemia in pregnancy use Demographic and Health Survey data. Dejene et al. trained ensemble classifiers on 29,104 Ethiopian records with features measured at the same time as Hb, such as pregnancy duration and wealth [6]. In Indonesia’s national health survey (Riskesdas), age, education, parity, birth spacing and antenatal care were not linked to anemia in pregnancy, while chronic energy deficiency was [7]. A Riskesdas prediction model kept only iron tablets and mid-upper arm circumference and reported an ROC value of 60.7% [8]. An XGBoost model reached an AUC of 0.97, but with blood-based iron markers among its predictors [9], so it is not a screen without a blood test.
+
+B. Federated learning in health
+
+FedAvg averages locally updated weights [4]. When clients differ, many local steps pull each one toward its own optimum (client drift) [5], and FedProx penalizes the distance from the global weights to limit this [10]. Differential privacy (DP) limits what any update reveals about one record by clipping gradients and adding noise [11], [12], usually at some cost in accuracy. FL has matched pooled training for COVID-19 outcomes across 20 institutions [13]. In obstetrics, distributed models matched centralized ones across nine Portuguese hospitals [14].
+
+C. Can Indonesian data be combined with other populations?
+
+A common concern is whether genetic differences prevent combining Indonesian data with data from other populations. Genes change why women are anemic and how often, but not the definition: WHO’s 2024 guideline uses one set of Hb cutoffs for pregnant women everywhere and advises against ancestry adjustment [15], and pooled reference data show no ancestry effect on the healthy fifth centile [16]. Inherited red-cell disorders do differ within Indonesia. Among 4,779 genotyped Indonesians, carriers of beta- and alpha-thalassemia variants made up 4.7% and 2.5% west of the west–east genetic boundary, against 7.1% and 8.9% east of it [17], [18]. In Jatinangor, West Java, 5.7% of pregnant women had beta-thalassemia trait, and a finger-prick test labeled 86.7% anemic against 21.9% on a full blood count [19]. We would therefore combine Indonesian sources first and add other populations only as separate clients with matched Hb methods, or as stress tests [20], [21]. We test only the first step here (Section III-F).
+
+D. Research question and contributions
+
+This paper asks: among pregnant women in Indonesia, can FL across regional clients train an anemia screening model from routine antenatal information as accurately as centralized training and more accurately than each client alone, and how much do limits on communication and privacy cost? We contribute:
+
+1) an audit of three years of antenatal registers from one Puskesmas;
+2) a review of whether Indonesian anemia data can be combined with data from other populations, including genetic differences, and tests of whether the model works in regions it was not trained on, including eastern Indonesia;
+3) a comparison of centralized, FedAvg, FedProx, differentially private FedAvg and local-only training across 12 clients from three national survey waves, also as a multi-process Flower deployment and with a small neural network, showing that federation helps small clients most and loses accuracy with strong privacy noise or, for the neural network, many local steps;
+4) evidence that predicting third-trimester anemia months ahead is not feasible without first-visit Hb.
+
+Section II describes the data and methods, Section III presents the results, Section IV discusses them and Section V concludes.
+
+II. METHODOLOGY
+
+A. Puskesmas registers
+
+Puskesmas Baja (Kota Tangerang, Banten) provided antenatal registers for 2024 to 2026, with 3,020 rows [22]. We counted exact duplicate rows, checked how Hb was stored, and counted women tested and recorded as anemic after removing duplicates. The registers were not used for modeling (Section III-A).
+
+B. Study cohort
+
+The Indonesian Family Life Survey (IFLS) follows the same households in 13 provinces and measures Hb with a point-of-care analyzer [23]–[25]. From IFLS3 (2000), IFLS4 (2007–08) and IFLS5 (2014–15) we took every woman who reported a current pregnancy and her gestational age, had a valid Hb reading (4 to 20 g/dL) and was 15 to 49 years old. Of 1,763 women who reported a current pregnancy, 1,724 gave a gestational age, 1,668 had a valid Hb and 1,638 were aged 15 to 49 (481, 560 and 597 in the three waves). Gestation was classed by trimester (third: at least 7 months, or 28 weeks when reported in weeks). In IFLS3 and IFLS4, women who had moved appear twice in the biomarker file, and we kept the measured row. For an external test we built the same cohort from IFLS East 2012 [26], run by the same team in seven eastern provinces that IFLS does not cover, from East Nusa Tenggara to Papua: 129 of 138 currently pregnant women had a gestational age and a valid Hb, and none had an earlier Hb on record.
+
+C. Outcome and predictors
+
+Anemia was Hb <11.0 g/dL in the first and third trimesters and <10.5 g/dL in the second [15]. Predictors were things a health worker has at the visit or on record, never the current Hb. We entered them in five nested groups: (1) gestational age, as trimester and as months with a squared term; (2) age, gravida, height and urban residence; (3) weight, body mass index, blood pressure and pulse measured at the visit; (4) iron tablets and antenatal care so far, education, region, number of symptoms in the past four weeks, self-rated health and days in bed; (5) the woman’s Hb from an earlier IFLS wave when one existed (1,024 women), with a missing-value flag. Other gaps (at most 14 values per variable, except the iron-tablet count) were filled with training-fold medians, and features were standardized on training folds only.
+
+The model predicts each woman’s Hb rather than the yes/no label, which keeps information that the label throws away. We used ridge regression (penalty α = 10, fixed in advance; choosing it by inner cross-validation, which mostly picked 100 or 300, changed AUROC by less than 0.001), and a woman’s risk score was her trimester cutoff minus her predicted Hb. Anemia status was used only to judge the ranking. Logistic regression on the label served as a comparison.
+
+D. Federated setup
+
+Each client held the women from one survey wave in one region (3 waves × 4 regions), giving twelve clients of 49 to 289 women. All methods minimized the same ridge objective. All code is in Python, using NumPy [27], pandas [28], SciPy [29], scikit-learn [30] and Matplotlib [31]; the demo application uses Streamlit [32]. Centralized training used scikit-learn. FedAvg [4] ran 200 rounds of 5 full-batch gradient steps per client (learning rate 0.1), averaging weights by client size; FedProx [10] added a proximal term with μ = 0.1; local-only training fit one model per client and scored each woman with her own client’s model. We also fit centralized gradient boosting with common untuned settings (depth 3, learning rate 0.05, 200 trees, at least 20 women per leaf). To check that the simulation behaves like a deployment, we also ran FedAvg in Flower 1.46 [33] as one server and twelve client processes talking over gRPC. Each client read only its own rows, and the server built the feature means and standard deviations from per-client sums (means then replaced medians for missing values).
+
+Because the ridge objective is convex, we repeated the comparison with a small neural network, for which FedAvg has no such guarantee: one hidden layer of 16 tanh units, weight decay 0.03 chosen on an inner split of the first training fold, learning rate 0.3 and gradients clipped to norm 1. It was trained centrally for 1,000 steps, with FedAvg over 200 rounds of 5 or 20 local steps, with FedProx (μ = 0.1, 20 steps) or within each client.
+
+We added two realistic limits. The first was a budget of 10 rounds. The second was DP-FedAvg [12]: in each step a client clipped every woman’s gradient to norm 1, summed them, added Gaussian noise and sent the result, over 50 rounds of one step (learning rate 0.5, Hb standardized). Each record belongs to one client, so this gives record-level (ε, δ)-DP with δ = 10⁻⁵; the 46 women pregnant in two waves sit in two clients, so their person-level ε is about doubled. The same schedule with clipping but no noise (ε = ∞) separates the cost of the noise from that of the schedule. We set the noise by zero-concentrated DP accounting [34] for ε = 10, 3 and 1.
+
+E. Evaluation
+
+We used stratified 5-fold cross-validation repeated 10 times (50 folds), grouped by woman because 46 women were pregnant in more than one wave. All methods were trained and tested on the same rows in each fold. We report AUROC for anemia, the root mean squared error (RMSE) of predicted Hb, paired per-fold differences from centralized training (2.5th to 97.5th percentiles), and the share of women flagged at 80% and 90% sensitivity. For temporal validation we trained on two waves and tested on the third. To test whether regions can be combined, we also trained on three regions and tested on the fourth, without region indicators, and compared with the cross-validated AUROC in the same women. We then tested on IFLS East and, in cross-validation inside it, let its training women join FedAvg as a 13th client or shift the model by their own mean error. A permutation test shuffled Hb and anemia status within each wave 100 times, each woman keeping her own trimester cutoff. We varied rounds, local steps (E ∈ {1, 5, 20}) and μ on one split. As a secondary analysis, we repeated the original early-prediction question: third-trimester anemia from characteristics fixed at the first visit, in IFLS5 alone (214 women) and in all three waves (618).
+
+III. RESULTS
+
+A. Puskesmas registers
+
+None of the 3,020 register rows held a numeric Hb value; the column held categories such as Tidak Anemia (≥11) with no test date. Exact duplicates made up 1 of 271 rows in 2024, 107 of 742 in 2025 and 653 of 2,007 in 2026. Of 2,259 unique women, 1,315 (58%) had an Hb result and 37 of those (2.8%) were recorded as anemic, a tenth of the national rate, which points to under-recording. Without dates or values, the registers could not train any model.
+
+B. Cohort and clients
+
+Of 1,638 women, 566 (34.6%) were anemic: 22.7% in the first trimester, 27.6% in the second and 49.5% in the third. Prevalence differed clearly between clients, from 27.7% in IFLS4 Java to 56.2% in IFLS3 Sumatra (χ² test, p < 0.001), and clients held 49 to 289 women (Fig. 1b).
+
+C. Federated versus centralized training
+
+Without limits, FedAvg reproduced the centralized model, as a convex objective predicts (Table I): 0.717 against 0.718, with a paired difference between −0.005 and +0.004 in 95% of folds. The Flower run with thirteen processes gave the same predictions as a simulation with the same mean imputation in all 50 folds (AUROC 0.717 for both), to within 10⁻¹³ g/dL, taking about 14 seconds per training run. The informative results are what federation added and what the limits cost. Local-only models were lower than centralized in 96% of folds. Stopping after 10 rounds with Hb in raw units cut the AUROC to 0.616, with an RMSE of 2.18 g/dL, worse than predicting the mean for everyone (1.37). This is an optimizer artifact, since the intercept starts at zero: with Hb standardized, FedAvg matched centralized training within five rounds (0.718). The DP schedule without noise reached 0.717, so the privacy losses come from the noise: 0.003 at ε = 10, 0.017 at ε = 3 and 0.093 at ε = 1. FedProx matched FedAvg, because with five local steps the clients barely drifted, and neither gradient boosting nor logistic regression on the yes/no label beat ridge regression.
+
+TABLE I. Screening performance over 50 folds (main predictor set). Diff.: paired AUROC difference from centralized; RMSE of predicted Hb in g/dL
+Method | AUROC (SD) | Diff. (2.5–97.5%) | RMSE
+Centralized | 0.718 (0.026) | – | 1.257
+FedAvg, 200 rounds | 0.717 (0.027) | −0.000 (−0.005, +0.004) | 1.257
+FedAvg, 10 rounds | 0.616 (0.028) | −0.102 (−0.170, −0.053) | 2.185
+FedAvg, 10 rounds, Hb std. | 0.718 (0.027) | +0.001 (−0.006, +0.008) | 1.256
+DP schedule, ε = ∞ | 0.717 (0.028) | −0.001 (−0.018, +0.011) | 1.259
+DP-FedAvg, ε = 10 | 0.713 (0.028) | −0.004 (−0.022, +0.009) | 1.262
+DP-FedAvg, ε = 3 | 0.700 (0.024) | −0.018 (−0.061, +0.010) | 1.284
+DP-FedAvg, ε = 1 | 0.624 (0.043) | −0.093 (−0.200, −0.021) | 1.490
+Local-only | 0.677 (0.032) | −0.040 (−0.077, +0.000) | 1.333
+Gradient boosting | 0.701 (0.030) | −0.017 (−0.049, +0.012) | 1.276
+Logistic, yes/no label | 0.713 (0.029) | −0.004 (−0.017, +0.010) | –
+
+The gain from federation was largest where clients were small (Fig. 1). Scored inside each client, FedAvg beat local training in 11 of 12 clients and tied in the twelfth. The mean gain was 0.090 AUROC for the five clients under 100 women and 0.046 for the seven larger ones. In the smallest client (IFLS3 Kalimantan–Sulawesi–East, 49 women) the local model was no better than chance (0.497), while the federated model reached 0.727. One client (IFLS4 Kalimantan–Sulawesi–East) stayed near chance with either method (0.434 and 0.515), so the shared model does not suit every site.
+
+[Insert image: fig3_roc_and_clients.png]
+Fig. 1. (a) ROC curves from pooled out-of-fold predictions; the dot marks 80% sensitivity. (b) AUROC within each client (10 repeats), local-only and FedAvg. Labels: region (Jv Java, Sm Sumatra, BN Bali–Nusa Tenggara, KS Kalimantan–Sulawesi–East), wave and number of women.
+
+D. What the model uses
+
+Centralized AUROC was 0.655 with gestational age alone, 0.658 after adding age, gravida, height and urban residence, 0.691 after weight, body mass index, blood pressure and pulse, 0.698 after care history, symptoms, education and region, and 0.718 with an earlier Hb on record. Predicted Hb was lower in the third trimester and with a faster pulse, higher with higher diastolic pressure and earlier Hb, and lowest in mid-pregnancy. Without the earlier-survey Hb, which a Puskesmas would rarely have, AUROC was 0.698 for centralized training and FedAvg alike. Training on half of the pregnant women in each fold gave 0.709 and on a quarter 0.695, against 0.718 with all of them, so the learning curve is flattening.
+
+E. Checks and screening use
+
+With Hb and anemia status shuffled within waves, mean AUROC was 0.504 and the best of 100 shuffles reached 0.544, against 0.718 observed (p = 0.01). Trained on two waves and tested on the third, the model kept its accuracy, and FedAvg stayed within 0.003 of centralized each time (Table II).
+
+TABLE II. Held-out validation: one survey wave or one region left out of training, and the eastern survey
+Test set | n | Central AUROC | FedAvg AUROC | Pred. Hb (g/dL) | Obs. Hb (g/dL)
+IFLS5 (2014–15) | 597 | 0.685 | 0.687 | 11.37 | 11.23
+IFLS4 (2007–08) | 560 | 0.725 | 0.722 | 11.11 | 11.35
+IFLS3 (2000) | 481 | 0.699 | 0.700 | 11.22 | 11.08
+Java | 835 | 0.697 | 0.695 | 11.22 | 11.30
+Sumatra | 431 | 0.742 | 0.738 | 11.24 | 11.04
+Bali–Nusa Tenggara | 212 | 0.709 | 0.709 | 11.31 | 11.37
+Kal.–Sul.–East | 160 | 0.671 | 0.675 | 11.19 | 11.14
+IFLS East (2012) | 129 | 0.619 | 0.620 | 11.13 | 10.74
+
+As a screening rule, predictions shrink toward the mean, so flagging only women predicted below the cutoff caught just 41% of anemic women. Flagging women predicted below the cutoff plus 0.57 g/dL (11.6 g/dL in the first and third trimesters) caught 80%, with specificity 0.50, and sent 60% of women for testing; the negative predictive value was 0.83. At 90% sensitivity (cutoff plus 0.84 g/dL), 78% were flagged, and the federated model gave the same operating points.
+
+Table III puts these numbers beside other ways to screen without a laboratory test. The studies used different women, prevalence and reference methods, so this is not a head-to-head comparison. Still, at about 90% sensitivity the model’s specificity was higher than that of clinical signs in Ahmedabad, India [35] and of smartphone photos of the eye in pregnant Indian women [36], and at 80% sensitivity it was higher than that of a finger-prick colour scale.
+
+TABLE III. Screening without a laboratory test: published results in pregnant women and this model
+Method (study) | n | Sens. | Spec.
+Clinical signs of pallor [35] | 129 | 0.911 | 0.128
+Hb colour scale, finger prick [35] | 129 | 0.833 | 0.333
+Smartphone photo of the eye [36] | 486 | 0.896 | 0.261
+This model, routine data, 90% target | 1,638 | 0.905 | 0.288
+This model, routine data, 80% target | 1,638 | 0.800 | 0.500
+
+F. Combining regions
+
+Trained on three regions and tested on the fourth, the model lost little ranking ability (Table II). Against cross-validated AUROC in the same women, it lost 0.003 to 0.006 in Sumatra, Bali–Nusa Tenggara and Kalimantan–Sulawesi–East, where the 95% bootstrap intervals included zero, and 0.014 (0.004 to 0.025) in Java, which left only 802 women for training. FedAvg over the nine remaining clients stayed within 0.005 of centralized training. Calibration carried over less well: mean predicted Hb was 0.19 g/dL too high in Sumatra, and a cutoff set for 80% sensitivity in the training regions caught only 73% of anemic women in Bali–Nusa Tenggara and in Kalimantan–Sulawesi–East. Within the 13 IFLS provinces, regional differences did not stop the data being combined, but each new site would need its own cutoff. Eastern Indonesia was different. In IFLS East, 66 of 129 pregnant women (51%) were anemic, against 35% in IFLS, and the model trained on IFLS reached an AUROC of only 0.62 (95% bootstrap interval 0.52 to 0.71; FedAvg 0.62). Because no eastern woman had an earlier Hb, the fair comparison is the model without one: 0.61 in the east against 0.70 in IFLS. The main model predicted Hb 0.39 g/dL too high, and its cutoff caught 74% of anemic women. Adding the eastern training women as a 13th FedAvg client changed little (0.62), because about 103 women barely move a shared model. Shifting the model by the site’s own mean error removed the bias, but with half the women anemic the cutoff then flagged 90% of women, close to testing everyone.
+
+G. Federated settings
+
+On one split, the remaining gap between federated and centralized test RMSE grew with the number of local steps (0.0001 g/dL with one step, 0.007 with twenty), the client drift that FedProx with μ = 1 reduced; all of these gaps are far below what matters clinically.
+
+The neural network did no better than ridge regression (centralized AUROC 0.717 against 0.718). With five local steps FedAvg still matched it (0.716; paired difference −0.008 to +0.006). With twenty local steps it lost 0.008 on average (0.709; −0.024 to +0.007), and FedProx with μ = 0.1 did not recover the loss (0.709). Training alone hurt the network twice as much as ridge regression: local-only AUROC fell to 0.635 (−0.082), and FedAvg beat it in all 12 clients, by 0.23 and 0.25 in two of the three smallest.
+
+In the secondary analysis, predicting third-trimester anemia from first-visit characteristics gave an AUROC of 0.511 in IFLS5 (214 women), 0.559 in three waves (618 women) and 0.591 with an earlier Hb. FL again matched centralized training, but none of these models would be useful in practice.
+
+IV. DISCUSSION
+
+FedAvg matching centralized ridge regression is expected. For ridge, clients could even send Xᵀ X and Xᵀ y once, a 26×26 matrix and a vector, which reproduced the centralized predictions exactly; we use FedAvg because it also trains non-convex models, so the neural network is the real test of federation. What federation buys is a better model for small facilities: local training lost 0.040 AUROC on average and up to 0.23 in the smallest client, and with a neural network it lost twice as much. The more flexible the model, the more a small site needs partners. With Hb standardized, five rounds were enough, so the costs are accuracy under strong privacy noise and, once the model is not convex, some accuracy when clients take many local steps. The Flower run changed nothing, so these results should carry over to a deployment, at least on one machine.
+
+The screening model is moderate, not strong. An AUROC of 0.72 lets a facility rank women for testing, which helps where test strips run short but cannot replace testing. In other studies’ figures, its specificity at matched sensitivity was higher than that of the pallor check health workers can do today (Table III), though those studies used other women and single operating points. Its signals follow known physiology: Hb falls in mid-pregnancy as plasma volume expands [15], diastolic pressure is lowest around 21 weeks [37], the heart beats faster in anemia [38], and a low past Hb points to a persisting cause such as an inherited trait [19]. Neither IFLS nor the registers record thalassemia status, which is carried by up to one in ten Indonesians and differs by region (Section I-C); recording red-cell indices such as MCV would let a model separate iron deficiency from inherited anemia. The eastern test fits this picture: the model underestimated anemia where inherited red-cell disorders and malaria are more common, but without genotypes or red-cell indices we cannot say which cause was responsible. Mid-upper arm circumference, which Indonesian health workers already measure [3] and which predicted anemia in Riskesdas [8], is not in IFLS and should be added.
+
+Five rounds with twelve clients move about 25 kB, far less than the 0.33 MB feature table. Plain weights can still leak information [39]; DP-FedAvg addresses this, and secure aggregation [40], not tested here, would hide each client’s update.
+
+A. Limitations
+
+IFLS waves span 2000 to 2015, and care has changed since. Mean predicted Hb shifted between waves, so a deployed model would need recalibration per site. Point-of-care Hb readings can disagree with laboratory values [19]. The main runs standardized features with pooled training statistics; the Flower run built them from per-client sums, which our DP accounting does not cover. All Flower processes ran on one computer, so slow or unreliable rural connections were not tested. The region tests cannot separate genetic causes from poverty, malaria or differences in care, and IFLS East has only 129 pregnant women. We changed the research question from early prediction to screening after finding that the available data could not support early prediction; we report both.
+
+V. CONCLUSION
+
+Across twelve clients and 1,638 pregnant Indonesian women, FedAvg trained an Hb-based anemia screening model as accurately as centralized training (AUROC 0.717 against 0.718), also as separate processes in Flower, and better than each client alone (0.677). The gain from federation doubled with a neural network. With Hb standardized it needed only five rounds, and privacy noise at ε = 3 cost 0.017 AUROC. A model trained in three regions kept its ranking in the fourth, but in eastern Indonesia it fell from 0.70 to 0.61 and underestimated anemia, so eastern facilities need their own data before such a model can help them. The model can help prioritize Hb testing but not replace it, and predicting anemia months ahead was not feasible with routine data. Most antenatal records in Indonesia are confidential and held by single facilities, which is the setting FL is built for. Future work should invite more Puskesmas to join as clients, bringing numeric Hb with test dates and MCV rather than simply more women of the same kind. A pregnancy cohort with repeated Hb, such as that of Judistiani et al. [41], and a Flower deployment across real Puskesmas connections would test this. The main lessons for us were that how a model is tested matters as much as the model, since splitting by woman and by survey wave gave honest scores, and that the quality of routine records limits what any method can learn.
+
+CODE AVAILABILITY
+
+All code, the Streamlit demo and a README are in FL_anemia_supplementary_code.zip. IFLS data must be obtained from RAND [23]–[25] and SurveyMETER [26]; the Puskesmas registers are confidential and are not shared. One script rebuilds the cohorts from the raw IFLS files and runs every analysis, and a synthetic dataset with the same columns lets it run without them.
+
+AUTHOR CONTRIBUTIONS
+
+Evelyn Jane Sutjiadi cleaned the data and carried out the research. Joelliane Anggra trained the models. Ethan Jeremy Sutjiadi found the datasets. Evelyn Jane Sutjiadi and Joelliane Anggra wrote the paper. Nunung Nurul Qomariyah and Feri Setiawan supervised the work.
+
+ACKNOWLEDGMENT
+
+The authors used an AI assistant, Claude (Anthropic), to help write analysis code and edit the text. The authors reviewed the code, results and text and take responsibility for them.
+
+REFERENCES
+
+[1] Badan Penelitian dan Pengembangan Kesehatan, Kementerian Kesehatan RI, “Laporan nasional Riskesdas 2018,” Jakarta, 2019.
+[2] Badan Kebijakan Pembangunan Kesehatan, Kementerian Kesehatan RI, “Survei Kesehatan Indonesia (SKI) 2023 dalam angka,” Jakarta, 2023.
+[3] Kementerian Kesehatan RI, Pedoman Pelayanan Antenatal Terpadu, 3rd ed. Jakarta, 2020.
+[4] B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, “Communication-efficient learning of deep networks from decentralized data,” in Proc. AISTATS, PMLR vol. 54, pp. 1273–1282, 2017.
+[5] Y. Zhao, M. Li, L. Lai, N. Suda, D. Civin, and V. Chandra, “Federated learning with non-IID data,” arXiv:1806.00582, 2018.
+[6] B. E. Dejene, T. M. Abuhay, and D. S. Bogale, “Predicting the level of anemia among Ethiopian pregnant women using homogeneous ensemble machine learning algorithm,” BMC Med. Inform. Decis. Mak., vol. 22, art. 247, 2022.
+[7] I. Tanziha, M. R. M. Damanik, L. J. Utama, and R. Rosmiati, “Faktor risiko anemia ibu hamil di Indonesia,” Jurnal Gizi dan Pangan, vol. 11, no. 2, pp. 143–152, 2016.
+[8] S. R. Nadhiroh, A. R. Hasugian, Nurhayati, A. D. Muthiah, and A. N. P. A. Putri, “Model development for anemia prediction in pregnancy,” Clin. Epidemiol. Glob. Health, vol. 28, art. 101654, 2024.
+[9] F. Nurrahman, H. Wijayanto, A. H. Wigena, and N. Nurjanah, “Pre-processing data on multiclass classification of anemia and iron deficiency with the XGBoost method,” BAREKENG: J. Math. Appl., vol. 17, no. 2, pp. 767–774, 2023.
+[10] T. Li, A. K. Sahu, M. Zaheer, M. Sanjabi, A. Talwalkar, and V. Smith, “Federated optimization in heterogeneous networks,” in Proc. MLSys, vol. 2, pp. 429–450, 2020.
+[11] M. Abadi et al., “Deep learning with differential privacy,” in Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS), pp. 308–318, 2016.
+[12] H. B. McMahan, D. Ramage, K. Talwar, and L. Zhang, “Learning differentially private recurrent language models,” in Proc. Int. Conf. Learn. Represent. (ICLR), 2018.
+[13] I. Dayan et al., “Federated learning for predicting clinical outcomes in patients with COVID-19,” Nat. Med., vol. 27, pp. 1735–1743, 2021.
+[14] J. Coutinho-Almeida, R. J. Cruz-Correia, and P. P. Rodrigues, “Evaluating distributed-learning on real-world obstetrics data: comparing distributed, centralized and local models,” Sci. Rep., vol. 14, art. 11128, 2024.
+[15] World Health Organization, Guideline on Haemoglobin Cutoffs to Define Anaemia in Individuals and Populations. Geneva: WHO, 2024.
+[16] S. Braat et al., “Haemoglobin thresholds to define anaemia from age 6 months to 65 years: estimates from international data sources,” Lancet Haematol., vol. 11, no. 4, pp. e253–e264, 2024.
+[17] A. R. Harahap et al., “The molecular spectrum of alpha- and beta-thalassemia pathogenic variants in Indonesia: implications for national screening and prevention,” Orphanet J. Rare Dis., vol. 21, art. 431, 2026.
+[18] G. Hudjashov et al., “Complex patterns of admixture across the Indonesian archipelago,” Mol. Biol. Evol., vol. 34, no. 10, pp. 2439–2452, 2017.
+[19] A. I. Susanti, E. Sahiratmadja, G. Winarno, A. K. Sugianli, H. Susanto, and R. Panigoro, “Low hemoglobin among pregnant women in midwives practice of primary health care, Jatinangor, Indonesia: iron deficiency anemia or β-thalassemia trait?” Anemia, vol. 2017, art. 6935648, 2017.
+[20] S. G. Finlayson et al., “The clinician and dataset shift in artificial intelligence,” N. Engl. J. Med., vol. 385, no. 3, pp. 283–286, 2021.
+[21] R. D. Riley et al., “External validation of clinical prediction models using big datasets from e-health records or IPD meta-analysis: opportunities and challenges,” BMJ, vol. 353, art. i3140, 2016.
+[22] Puskesmas Baja, Kota Tangerang, “Antenatal care registers, 2024–2026,” unpublished data.
+[23] J. Strauss, K. Beegle, B. Sikoki, A. Dwiyanto, Y. Herawati, and F. Witoelar, “The third wave of the Indonesia Family Life Survey (IFLS): overview and field report,” RAND Corporation, WR-144/1-NIA/NICHD, 2004.
+[24] J. Strauss, F. Witoelar, B. Sikoki, and A. M. Wattie, “The fourth wave of the Indonesian Family Life Survey (IFLS4): overview and field report,” RAND Corporation, WR-675/1-NIA/NICHD, 2009.
+[25] J. Strauss, F. Witoelar, and B. Sikoki, “The fifth wave of the Indonesia Family Life Survey: overview and field report,” RAND Corporation, WR-1143/1-NIA/NICHD, 2016.
+[26] B. Sikoki, F. Witoelar, J. Strauss, E. Meijer, and W. Suriastini, “IFLS East 2012: user’s guide and field report,” SurveyMETER, Yogyakarta, Dec. 2013.
+[27] C. R. Harris et al., “Array programming with NumPy,” Nature, vol. 585, pp. 357–362, 2020.
+[28] W. McKinney, “Data structures for statistical computing in Python,” in Proc. 9th Python in Science Conf., pp. 56–61, 2010.
+[29] P. Virtanen et al., “SciPy 1.0: fundamental algorithms for scientific computing in Python,” Nat. Methods, vol. 17, pp. 261–272, 2020.
+[30] F. Pedregosa et al., “Scikit-learn: machine learning in Python,” J. Mach. Learn. Res., vol. 12, pp. 2825–2830, 2011.
+[31] J. D. Hunter, “Matplotlib: a 2D graphics environment,” Comput. Sci. Eng., vol. 9, no. 3, pp. 90–95, 2007.
+[32] Streamlit, “Streamlit,” 2024. [Online]. Available: https://streamlit.io
+[33] D. J. Beutel et al., “Flower: a friendly federated learning research framework,” arXiv:2007.14390, 2020.
+[34] M. Bun and T. Steinke, “Concentrated differential privacy: simplifications, extensions, and lower bounds,” in Theory of Cryptography Conf. (TCC), LNCS vol. 9985, pp. 635–658, 2016.
+[35] D. V. Bala, S. Vyas, A. Shukla, H. Tiwari, G. Bhatt, and K. Gupta, “Validity and reliability of the haemoglobin colour scale and its comparison with clinical signs in diagnosing anaemia in pregnancy in Ahmedabad, India,” East. Mediterr. Health J., vol. 18, no. 7, pp. 749–754, 2012.
+[36] T. A. Wemyss, A. Rana, S. L. Hillman, M. Nixon-Hill, K. Yadav, V. Dadhwal, and T. S. Leung, “Diagnosing anaemia via smartphone colorimetry of the eye in a population of pregnant women,” Physiol. Meas., art. 01NT01, 2025, doi: 10.1088/1361-6579/adab4d.
+[37] L. Loerup et al., “Trends of blood pressure and heart rate in normal pregnancies: a systematic review and meta-analysis,” BMC Med., vol. 17, art. 167, 2019.
+[38] F. Metivier, S. J. Marchais, A. P. Guerin, B. Pannier, and G. M. London, “Pathophysiology of anaemia: focus on the heart and blood vessels,” Nephrol. Dial. Transplant., vol. 15, suppl. 3, pp. 14–18, 2000.
+[39] L. Zhu, Z. Liu, and S. Han, “Deep leakage from gradients,” in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 32, 2019.
+[40] K. Bonawitz et al., “Practical secure aggregation for privacy-preserving machine learning,” in Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS), pp. 1175–1191, 2017.
+[41] R. T. D. Judistiani et al., “First trimester ferritin is superior over soluble transferrin receptor and hepcidin in predicting anemia in the third trimester: result from a cohort study in Indonesia,” Anemia, vol. 2020, art. 8880045, 2020.

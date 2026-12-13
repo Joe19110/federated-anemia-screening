@@ -1,0 +1,4 @@
+test_wave,n,centralized,fedavg,pred_mean_hb,obs_mean_hb,pred_anemic,obs_anemic
+IFLS5,597,0.685,0.687,11.368,11.225,0.191,0.332
+IFLS4,560,0.725,0.722,11.113,11.35,0.318,0.311
+IFLS3,481,0.699,0.7,11.217,11.078,0.258,0.403

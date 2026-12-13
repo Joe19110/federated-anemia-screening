@@ -1,0 +1,10 @@
+set,method,auroc,sd,lo,hi,brier
+1 trimester only,Centralized,0.635,0.027,0.594,0.684,0.213
+"2 + age, gravida, height, urban",Centralized,0.634,0.031,0.575,0.688,0.213
+"3 + weight, BMI, blood pressure, pulse",Centralized,0.678,0.033,0.624,0.738,0.205
+"4 + care history, symptoms, education, region",Centralized,0.683,0.031,0.631,0.743,0.204
+5 + earlier Hb on record (main model),Centralized,0.703,0.029,0.656,0.758,0.2
+5 + earlier Hb on record (main model),FedAvg,0.703,0.029,0.656,0.758,0.2
+5 + earlier Hb on record (main model),FedProx,0.703,0.029,0.656,0.758,0.2
+5 + earlier Hb on record (main model),Gradient boosting,0.673,0.033,0.618,0.733,0.21
+5 + earlier Hb on record (main model),Local-only,0.645,0.035,0.578,0.706,0.231

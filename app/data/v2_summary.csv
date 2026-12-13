@@ -1,0 +1,15 @@
+set,method,auroc,sd,lo,hi,rmse
+1 gestational age,Centralized,0.6549,0.0316,0.5901,0.7094,1.3129
+"2 + age, gravida, height, urban",Centralized,0.6578,0.031,0.5977,0.7101,1.3144
+"3 + weight, BMI, blood pressure, pulse",Centralized,0.691,0.0315,0.6358,0.7447,1.2834
+"4 + care history, symptoms, education, region",Centralized,0.6982,0.0289,0.6502,0.7488,1.2776
+5 + earlier Hb on record (main model),Centralized,0.7177,0.0263,0.6704,0.7677,1.2568
+5 + earlier Hb on record (main model),FedAvg,0.7174,0.0266,0.6698,0.7641,1.257
+5 + earlier Hb on record (main model),"FedAvg, 10 rounds",0.6162,0.0284,0.5672,0.673,2.1848
+5 + earlier Hb on record (main model),FedProx,0.7174,0.0267,0.6698,0.7641,1.257
+5 + earlier Hb on record (main model),"DP-FedAvg, eps=10",0.7134,0.0277,0.6656,0.7654,1.2623
+5 + earlier Hb on record (main model),"DP-FedAvg, eps=3",0.6998,0.0244,0.6564,0.7483,1.2842
+5 + earlier Hb on record (main model),"DP-FedAvg, eps=1",0.6243,0.0428,0.5385,0.7015,1.4901
+5 + earlier Hb on record (main model),Local-only,0.6774,0.0316,0.6214,0.7373,1.3331
+5 + earlier Hb on record (main model),Gradient boosting,0.7005,0.0297,0.6533,0.754,1.2755
+5 + earlier Hb on record (main model),Logistic on yes/no label,0.7133,0.0294,0.6616,0.7687,

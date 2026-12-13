@@ -1,0 +1,3 @@
+model,n,anemic,auroc,lo,hi,obs_hb,pred_hb,calib,slope,sens_at_ifls80,spec_at_ifls80,flagged_pct
+Centralized (IFLS only),129,66,0.6188,0.5202,0.7104,10.7442,11.1346,0.3904,0.6334,0.7424,0.3175,71.3178
+FedAvg (IFLS only),129,66,0.6205,0.5224,0.716,10.7442,11.1766,0.4324,0.6397,0.7121,0.3333,68.9922
