@@ -8,12 +8,9 @@ Usage: python mlp_check.py <out dir> <lib dir>
 Writes out/v2_mlp_folds.csv, out/v2_mlp_summary.csv, out/v2_mlp_perclient.csv
 """
 import sys
-<<<<<<< HEAD
 import os
 QUICK = os.environ.get("FL_QUICK") == "1"   # run_all.py --quick: 1 repeat of 5 folds instead of 10
 REPS = 1 if QUICK else 10
-=======
->>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
 import time
 
 import numpy as np
@@ -43,11 +40,7 @@ CL = sorted(set(cl))
 rows, oof = [], []
 fold = 0
 t0 = time.time()
-<<<<<<< HEAD
 for rep in range(REPS):
-=======
-for rep in range(10):
->>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
     for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=42 + rep).split(d, y, d.pid):
         a, b = prep(X[tr], X[te])
         mu, sd = hb[tr].mean(), hb[tr].std()

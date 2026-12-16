@@ -18,6 +18,9 @@ from sklearn.model_selection import StratifiedKFold
 
 import os  # noqa: E402
 DATA = Path(os.environ.get("FL_APP_DATA", Path(__file__).parent / "data"))  # run_all.py --app points this elsewhere
+# True only when the data folder was produced by make_synthetic_data.py (it drops a SYNTHETIC.txt marker).
+# The committed app/data/ holds the real aggregates, so the banner below stays off there; it fires when the
+# app is opened on a synthetic run, e.g. `python run_all.py --data synthetic --quick --app`.
 SYNTHETIC = (DATA / "SYNTHETIC.txt").exists()
 FEATS = ["age", "gravida", "height", "tm1_visits", "urban"]
 LABELS = {"age": "Age (years)", "gravida": "Gravida", "height": "Height (cm)",
@@ -248,7 +251,9 @@ with tab0:
                        "too high. Joining FedAvg as a 13th client barely helps; a local shift fixes the bias, but "
                        "then about 90% of women are flagged, close to testing everyone.")
         else:
-            st.info("Run region_transfer.py and copy out/v2_region_transfer.csv to app/data/.")
+            st.info("The region-transfer result (v2_region_transfer.csv) is not in this data folder. "
+                    "Build it with `python run_all.py --data real` (or run src/robustness/region_transfer.py), "
+                    "then copy out/v2_region_transfer.csv into app/data/.")
     with r2:
         st.markdown("**Real federation and a non-convex model**")
         fl_path, nn_path = DATA / "v2_flower.csv", DATA / "v2_mlp_summary.csv"

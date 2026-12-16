@@ -116,7 +116,7 @@ def main():
 
     if a.data == "synthetic":
         if not (out / "screening_cohort_plus.csv").exists():
-            run("Make the synthetic data", ["make_synthetic_data.py", str(out)], env)
+            run("Make the synthetic data", ["src/demo/make_synthetic_data.py", str(out)], env)
         print(f"\nSYNTHETIC DATA in {out}: the numbers below show that the code runs. They are not the paper's results.")
     elif a.build:
         print(f"Checking the raw files under {a.build}:")
@@ -126,35 +126,35 @@ def main():
         R = a.build
         for mode in ["tm3", "all"]:
             for folder, wave in [("ifls", "5"), ("ifls4", "4"), ("ifls3", "3")]:
-                run(f"Build the cohort: IFLS{wave}, {mode}", ["build_cohort.py", f"{R}/{folder}", str(out), mode, wave], env)
-        for title, args in [("Earlier pregnancies, earlier Hb, education", ["extra_features.py", R, str(out)]),
-                            ("Screening cohort: 1,638 pregnant women", ["screening_analysis.py", R, str(out), "."]),
-                            ("Visit measurements, care history, symptoms", ["screening_more_features.py", R, str(out), "."])]:
+                run(f"Build the cohort: IFLS{wave}, {mode}", ["src/build/build_cohort.py", f"{R}/{folder}", str(out), mode, wave], env)
+        for title, args in [("Earlier pregnancies, earlier Hb, education", ["src/build/extra_features.py", R, str(out)]),
+                            ("Screening cohort: 1,638 pregnant women", ["src/screening/screening_analysis.py", R, str(out), "src/lib"]),
+                            ("Visit measurements, care history, symptoms", ["src/screening/screening_more_features.py", R, str(out), "src/lib"])]:
             if not run(title, args, env)[0]:
                 sys.exit("The build stopped. See the error above.")
         if (Path(R) / "iflse").is_dir():
-            run("Eastern cohort (IFLS East)", ["build_east.py", f"{R}/iflse", str(out)], env)
+            run("Eastern cohort (IFLS East)", ["src/build/build_east.py", f"{R}/iflse", str(out)], env)
     elif not (out / "screening_cohort_plus.csv").exists():
         sys.exit(f"{out / 'screening_cohort_plus.csv'} is missing. Build it from the IFLS files first "
                  "(README, 'Main analysis' steps 1-5), or use --data synthetic.")
 
     steps = [("Main analysis: centralized, FedAvg, FedProx, DP-FedAvg, local-only, boosting, permutation, "
-              "temporal, convergence", ["screening_v2.py", str(out), "."]),
-             ("Figures", ["screening_v2_figures.py", str(out), str(out)]),
-             ("Train on three regions, test on the fourth", ["region_transfer.py", str(out), "."]),
-             ("Small neural network: centralized, FedAvg, FedProx, local-only", ["mlp_check.py", str(out), "."])]
+              "temporal, convergence", ["src/screening/screening_v2.py", str(out), "src/lib"]),
+             ("Figures", ["src/screening/screening_v2_figures.py", str(out), str(out)]),
+             ("Train on three regions, test on the fourth", ["src/robustness/region_transfer.py", str(out), "src/lib"]),
+             ("Small neural network: centralized, FedAvg, FedProx, local-only", ["src/robustness/mlp_check.py", str(out), "src/lib"])]
     if (out / "east_cohort.csv").exists():
-        steps.append(("Eastern Indonesia test (IFLS East)", ["east_test.py", str(out), "."]))
+        steps.append(("Eastern Indonesia test (IFLS East)", ["src/robustness/east_test.py", str(out), "src/lib"]))
         steps.append(("Review checks (baseline RMSE, 10 rounds standardized, DP without noise, learning curve)",
-                      ["feedback_checks.py", str(out), "."]))
+                      ["src/robustness/feedback_checks.py", str(out), "src/lib"]))
     else:
         print(f"\n{out / 'east_cohort.csv'} is missing, so the eastern test and the review checks are skipped "
               "(README: build_east.py).")
-    steps.append(("Model file for the app", ["export_screening_model.py", str(out), str(out / "screening_model.json")]))
+    steps.append(("Model file for the app", ["src/demo/export_screening_model.py", str(out), str(out / "screening_model.json")]))
     if not a.no_flower:
         if has("flwr"):
             steps.append(("Real federation with Flower: 1 server and 12 client processes",
-                          ["flower_fedavg.py", "run", str(out), ".", "1" if a.quick else "10"]))
+                          ["src/federated/flower_fedavg.py", "run", str(out), "src/lib", "1" if a.quick else "10"]))
         else:
             print("\nFlower is not installed, so that run is skipped (pip install -r requirements-flower.txt).")
 

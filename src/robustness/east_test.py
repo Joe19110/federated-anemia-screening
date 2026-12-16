@@ -10,12 +10,9 @@ Usage: python east_test.py <out dir> <lib dir>
 Needs out/screening_cohort_plus.csv and out/east_cohort.csv. Writes out/v2_east_*.csv
 """
 import sys
-<<<<<<< HEAD
 import os
 QUICK = os.environ.get("FL_QUICK") == "1"   # run_all.py --quick: 1 repeat of 5 folds instead of 10
 REPS = 1 if QUICK else 10
-=======
->>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
 
 import numpy as np
 import pandas as pd
@@ -83,17 +80,10 @@ for t in (1, 2, 3):
               f"pred {pc[m].mean():.2f} obs {he[m].mean():.2f}")
 
 # ---- part 2: the east joins as a client ---------------------------------------------------------
-<<<<<<< HEAD
 oof = {k: np.zeros((REPS, len(e))) for k in ["IFLS only", "FedAvg + east client", "East local-only",
                                           "Centralized IFLS + east", "IFLS only + local intercept",
                                           "FedAvg + east client + local intercept"]}
 for rep in range(REPS):
-=======
-oof = {k: np.zeros((10, len(e))) for k in ["IFLS only", "FedAvg + east client", "East local-only",
-                                          "Centralized IFLS + east", "IFLS only + local intercept",
-                                          "FedAvg + east client + local intercept"]}
-for rep in range(10):
->>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
     for tr, te in StratifiedKFold(5, shuffle=True, random_state=42 + rep).split(Xe, ye):
         # (a) IFLS only, scaled on IFLS
         m0 = Ridge(alpha=ALPHA).fit(a, hw)
@@ -117,19 +107,11 @@ for rep in range(10):
 rows = []
 base = oof["IFLS only"]
 for k, P in oof.items():
-<<<<<<< HEAD
     aucs = np.array([roc_auc_score(ye, ce - P[r]) for r in range(REPS)])
     d = np.array([roc_auc_score(ye, ce - P[r]) - roc_auc_score(ye, ce - base[r]) for r in range(REPS)])
     sens = np.mean([((ce - P[r]) >= thr)[ye == 1].mean() for r in range(REPS)])
     spec = np.mean([((ce - P[r]) < thr)[ye == 0].mean() for r in range(REPS)])
     flag = np.mean([((ce - P[r]) >= thr).mean() for r in range(REPS)])
-=======
-    aucs = np.array([roc_auc_score(ye, ce - P[r]) for r in range(10)])
-    d = np.array([roc_auc_score(ye, ce - P[r]) - roc_auc_score(ye, ce - base[r]) for r in range(10)])
-    sens = np.mean([((ce - P[r]) >= thr)[ye == 1].mean() for r in range(10)])
-    spec = np.mean([((ce - P[r]) < thr)[ye == 0].mean() for r in range(10)])
-    flag = np.mean([((ce - P[r]) >= thr).mean() for r in range(10)])
->>>>>>> 41af75e5f5fcdcdbc783532f6c35b445947686db
     rows.append(dict(model=k, auroc=aucs.mean(), auroc_min=aucs.min(), auroc_max=aucs.max(),
                      diff_vs_ifls_only=d.mean(), calib=(P.mean(0) - he).mean(),
                      rmse=np.sqrt(((P - he) ** 2).mean()), sens_at_ifls80=sens, spec_at_ifls80=spec,
