@@ -18,8 +18,10 @@ out/
 app/local_data/
 
 # Figures produced by the *_figures.py scripts
-fig/
-
+report_figures/
+paper_figures/
+# Manually taken screenshots of the Streamlit demo application
+demo_screenshots/
 # Python
 __pycache__/
 *.py[cod]
